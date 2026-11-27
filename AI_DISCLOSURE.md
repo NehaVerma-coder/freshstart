@@ -1,0 +1,14 @@
+# AI Disclosure
+
+| Category | Name | Used for |
+| --- | --- | --- |
+| Coding assistants | Antigravity (agy), opencode | Planning, scaffolding, slices, tests, debugging |
+| LLM (Tier 1 fast) | Groq `openai/gpt-oss-20b` | Offer triage & injection scan |
+| LLM (Tier 1 reasoning) | Groq `openai/gpt-oss-120b` | Fact extraction, verdict synthesis, timeline |
+| LLM (Tier 2 fallback) | Google `gemini-3.5-flash-lite` | Fallback on rate limit / timeout / error |
+| LLM (Tier 3 local) | `nvidia/Qwen3-14B-NVFP4` via vLLM | Offline & Privacy Mode |
+| Orchestration | LangGraph `1.2.x` | Agent state graph (`backend/app/agents/graph.py`) |
+| Verification search | Keenable SDK | Official employer careers & fraud advisory search |
+| Template reference | `Suyash728/hackathon-starter` (MIT) | Architectural pattern reference only (router, SSE trace, envelope); no files copied |
+
+All application code in this repository was written after the event kickoff window (`Fri 27 Nov 23:30 IST`); see git commit history.

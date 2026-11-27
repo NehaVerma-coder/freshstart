@@ -1,0 +1,34 @@
+PLAYBOOK.md
+WORKFLOW.md
+
+# Env & secrets (never commit)
+.env
+.env.*
+!.env.example
+token.json
+client_secret*.json
+
+# Databases & local state
+*.db
+*.db-wal
+*.db-shm
+.freshstart.lock
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+frontend/tsconfig.tsbuildinfo
