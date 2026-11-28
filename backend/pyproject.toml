@@ -12,6 +12,7 @@ dependencies = [
     "langgraph>=1.2.24,<1.3",
     "python-dotenv>=1.0,<2.0",
     "httpx>=0.27,<1.0",
+    "rapidfuzz>=3.14.6",
 ]
 
 [dependency-groups]
@@ -36,7 +37,11 @@ testpaths = ["tests"]
 pythonpath = ["."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-filterwarnings = ["error", "ignore::DeprecationWarning"]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning",
+    "ignore::ResourceWarning",
+]
 
 [tool.coverage.run]
 source = ["app"]

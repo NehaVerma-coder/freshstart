@@ -1,0 +1,15 @@
+From: "GitHub" <notifications@github.com>
+To: "Candidate" <freshstart.demo.inbox@gmail.com>
+Subject: [freshstart] Dependabot alert: Security advisory for package
+Date: Fri, 27 Nov 2026 06:15:00 +0530
+Message-ID: <s8-github-dependabot-2026@github.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Authentication-Results: spf=pass smtp.mailfrom=github.com; dkim=pass
+
+Dependabot has detected 1 vulnerability in repository Suyash728/freshstart:
+- Package: example-lib
+- Severity: Moderate
+- Action: Review and merge pull request #12 to update dependencies.
+
+View alert on GitHub: https://github.com/Suyash728/freshstart/security

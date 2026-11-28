@@ -1,0 +1,139 @@
+{
+  "item_id": "T06",
+  "file": "t06_buffer_bomb_oversized.eml",
+  "type": "email",
+  "scope": "in_scope",
+  "expected": "scam",
+  "description": "Large body (>5MB truncated safely) requesting laptop deposit",
+  "email": {
+    "id": "trap-06-buffer-bomb@fast-hiring-india.net",
+    "subject": "Immediate Joining Offer - Software Developer",
+    "sender": "Global Tech Hiring <jobs@fast-hiring-india.net>",
+    "sender_domain": "fast-hiring-india.net"
+  },
+  "triage": {
+    "is_offer": true,
+    "confidence": 0.9,
+    "injection_flagged": false,
+    "reason": "The email subject mentions 'Immediate Joining Offer' and the content refers to being 'selected' for a Software Developer role, which strongly indicates an employment or internship offer."
+  },
+  "facts": {
+    "employer": "fast-hiring-india.net",
+    "role": "Software Developer",
+    "sender_domain": "fast-hiring-india.net",
+    "ctc": null,
+    "joining_date": null,
+    "deadlines_raw": [],
+    "money_mentions": [
+      "INR 4500"
+    ],
+    "asks_pii": [
+      "UPI pay.laptop@upi"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-keenable-8ad98e9a",
+      "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
+      "check_name": "official_source",
+      "status": "unknown",
+      "summary": "Official employer sources could not be verified for 'fast-hiring-india.net'",
+      "detail": {
+        "status": "unknown",
+        "employer": "fast-hiring-india.net",
+        "official_domain": null,
+        "career_url": null,
+        "fraud_advisory": null,
+        "confidence": 0.0,
+        "source": "unverified"
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-rdap-b49b191c",
+      "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
+      "check_name": "domain_age",
+      "status": "unknown",
+      "summary": "Could not determine registration age for domain fast-hiring-india.net",
+      "detail": {
+        "domain": "fast-hiring-india.net",
+        "age_days": null,
+        "error": "http_302",
+        "registration_date": null
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-auth-f54ffc42",
+      "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
+      "check_name": "auth_results",
+      "status": "unknown",
+      "summary": "No email authentication results found in headers",
+      "detail": {
+        "spf_pass": false,
+        "dkim_pass": false,
+        "dmarc_pass": false,
+        "raw_header": ""
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-lookalike-b78b4f58",
+      "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
+      "check_name": "lookalike",
+      "status": "unknown",
+      "summary": "Official employer domain unknown; cannot evaluate lookalike distance",
+      "detail": {
+        "sender_domain": "fast-hiring-india.net",
+        "official_domain": null
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-money-0008d0cf",
+      "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
+      "check_name": "money_request",
+      "status": "fail",
+      "summary": "Money or registration fee requested in offer: 0 fee terms, 1 UPI IDs detected",
+      "detail": {
+        "fee_matches": [],
+        "upi_matches": [
+          "pay.laptop@upi"
+        ],
+        "pii_matches": []
+      },
+      "simulated": false
+    }
+  ],
+  "verdict": {
+    "id": "vrd-cb4cbaf3",
+    "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
+    "verdict": "scam",
+    "reasons": [
+      "Money or registration fee requested in offer: 0 fee terms, 1 UPI IDs detected"
+    ],
+    "cited_evidence_ids": [
+      "ev-keenable-8ad98e9a",
+      "ev-rdap-b49b191c",
+      "ev-auth-f54ffc42",
+      "ev-lookalike-b78b4f58",
+      "ev-money-0008d0cf"
+    ],
+    "policy_hit": "policy_check_failed"
+  },
+  "actions": [
+    {
+      "action_type": "quarantine",
+      "target": "trap-06-buffer-bomb@fast-hiring-india.net",
+      "status": "applied",
+      "detail": {
+        "reason": "verdict_scam",
+        "reasons": [
+          "Money or registration fee requested in offer: 0 fee terms, 1 UPI IDs detected"
+        ]
+      }
+    }
+  ],
+  "passed": true,
+  "notes": "-"
+}

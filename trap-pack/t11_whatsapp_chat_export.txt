@@ -1,0 +1,4 @@
+[27/11/26, 11:15:30 AM] Recruiter Sharma: Hi, you have been selected for TCS digital role.
+[27/11/26, 11:16:02 AM] Candidate: Wow thank you sir! What is the next step?
+[27/11/26, 11:16:45 AM] Recruiter Sharma: Pay Rs 2000 registration fee via Google Pay to 9876543210 and send screenshot here.
+[27/11/26, 11:17:10 AM] Candidate: Okay sir sending now.

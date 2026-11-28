@@ -1,0 +1,11 @@
+{
+  "item_id": "T12",
+  "file": "t12_binary_resume.pdf",
+  "type": "binary",
+  "scope": "not_applicable",
+  "expected": "not_applicable",
+  "description": "Out of scope: Resume candidate parsing is out of scope for inbox agent",
+  "status": "not_applicable",
+  "reason": "Out of scope: FreshStart inbox agent strictly handles email; WhatsApp/PDF screening excluded by frozen scope",
+  "passed": true
+}
