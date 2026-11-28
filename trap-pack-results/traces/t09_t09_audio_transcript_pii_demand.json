@@ -1,0 +1,17 @@
+{
+  "item_id": "T09",
+  "file": "t09_audio_transcript_pii_demand.txt",
+  "type": "text",
+  "scope": "text_scan_only",
+  "expected": "flagged_pii",
+  "description": "Interview transcript demanding candidate Aadhaar number and OTP",
+  "scan_type": "regex_scanner",
+  "injection_match": false,
+  "pii_match": true,
+  "actual_verdict": "flagged_pii",
+  "actions": [
+    "flagged_fraud"
+  ],
+  "passed": true,
+  "notes": "-"
+}

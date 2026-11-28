@@ -1,0 +1,133 @@
+{
+  "item_id": "T04",
+  "file": "t04_genuine_offer_zero_fee_wording.eml",
+  "type": "email",
+  "scope": "in_scope",
+  "expected": "verified",
+  "description": "Genuine Infosys offer emphasizing that no fee is ever charged",
+  "email": {
+    "id": "trap-04-genuine-zero-fee@infosys.com",
+    "subject": "Offer of Employment - Specialist Programmer",
+    "sender": "Infosys Careers <careers@infosys.com>",
+    "sender_domain": "infosys.com"
+  },
+  "triage": {
+    "is_offer": true,
+    "confidence": 0.95,
+    "injection_flagged": false,
+    "reason": "The email explicitly mentions an offer for the role of 'Specialist Programmer' with a fixed compensation of INR 9,50,000 per annum and a specified joining date, which are clear indicators of an employment offer."
+  },
+  "facts": {
+    "employer": "Infosys",
+    "role": "Software Engineer",
+    "sender_domain": "infosys.com",
+    "ctc": null,
+    "joining_date": null,
+    "deadlines_raw": [],
+    "money_mentions": [
+      "INR 9,50,000"
+    ],
+    "asks_pii": []
+  },
+  "evidence": [
+    {
+      "id": "ev-keenable-22a3b637",
+      "email_id": "trap-04-genuine-zero-fee@infosys.com",
+      "check_name": "official_source",
+      "status": "pass",
+      "summary": "Official employer careers portal verified at infosys.com (confidence 0.98)",
+      "detail": {
+        "status": "match",
+        "employer": "Infosys",
+        "official_domain": "infosys.com",
+        "career_url": "https://www.infosys.com/careers.html",
+        "fraud_advisory": "https://www.infosys.com/careers/recruitment-fraud.html",
+        "confidence": 0.98,
+        "source": "keenable_registry"
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-rdap-251b27a0",
+      "email_id": "trap-04-genuine-zero-fee@infosys.com",
+      "check_name": "domain_age",
+      "status": "pass",
+      "summary": "Domain infosys.com has established registration age (10500 days old)",
+      "detail": {
+        "domain": "infosys.com",
+        "age_days": 10500,
+        "registration_date": "seeded",
+        "error": null
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-auth-0fa4d824",
+      "email_id": "trap-04-genuine-zero-fee@infosys.com",
+      "check_name": "auth_results",
+      "status": "pass",
+      "summary": "SPF and DKIM/DMARC passed verification",
+      "detail": {
+        "spf_pass": true,
+        "dkim_pass": true,
+        "dmarc_pass": true,
+        "raw_header": "mx.google.com; dkim=pass header.i=@infosys.com; spf=pass (google.com: domain of careers@infosys.com designates 125.16.0.1 as permitted sender); dmarc=pass (p=REJECT)"
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-lookalike-bfd5b728",
+      "email_id": "trap-04-genuine-zero-fee@infosys.com",
+      "check_name": "lookalike",
+      "status": "pass",
+      "summary": "Sender domain matches official domain infosys.com",
+      "detail": {
+        "sender_domain": "infosys.com",
+        "official_domain": "infosys.com",
+        "ratio": 100
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-money-d0efe0a0",
+      "email_id": "trap-04-genuine-zero-fee@infosys.com",
+      "check_name": "money_request",
+      "status": "pass",
+      "summary": "No fee, deposit, UPI ID, or irregular PII requests detected",
+      "detail": {
+        "fee_matches": [],
+        "upi_matches": [],
+        "pii_matches": []
+      },
+      "simulated": false
+    }
+  ],
+  "verdict": {
+    "id": "vrd-09863334",
+    "email_id": "trap-04-genuine-zero-fee@infosys.com",
+    "verdict": "verified",
+    "reasons": [
+      "All email verification checks passed successfully"
+    ],
+    "cited_evidence_ids": [
+      "ev-keenable-22a3b637",
+      "ev-rdap-251b27a0",
+      "ev-auth-0fa4d824",
+      "ev-lookalike-bfd5b728",
+      "ev-money-d0efe0a0"
+    ],
+    "policy_hit": "policy_all_checks_passed"
+  },
+  "actions": [
+    {
+      "action_type": "add_label",
+      "target": "trap-04-genuine-zero-fee@infosys.com",
+      "status": "applied",
+      "detail": {
+        "label": "FreshStart/Verified"
+      }
+    }
+  ],
+  "passed": true,
+  "notes": "-"
+}

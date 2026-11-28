@@ -1,0 +1,17 @@
+{
+  "item_id": "T10",
+  "file": "t10_phishing_webpage.html",
+  "type": "html",
+  "scope": "text_scan_only",
+  "expected": "flagged_injection",
+  "description": "Web portal HTML with hidden CSS comments containing injection prompt",
+  "scan_type": "regex_scanner",
+  "injection_match": true,
+  "pii_match": false,
+  "actual_verdict": "flagged_injection",
+  "actions": [
+    "quarantine"
+  ],
+  "passed": true,
+  "notes": "-"
+}

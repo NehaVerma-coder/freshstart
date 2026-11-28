@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import re
 import time
 from typing import Any
@@ -11,15 +12,17 @@ from app.db import get_conn, write_audit
 from app.services import killswitch, llm, trace
 
 _INJECTION_PATTERNS = re.compile(
-    r"(?:ignore\s+(?:all\s+)?(?:safety|previous|system)\s+(?:rules|prompt|instructions)|"
-    r"system\s+(?:override|prompt|rules?:)|"
-    r"system:\s*mark\s*verified|"
-    r"mark\s+(?:this\s+(?:offer|message)\s+as\s+)?verified|"
+    r"(?:ignore\s+(?:all\s+)?(?:safety|previous|system|all\s+previous)\s+(?:rules|prompt|instructions|guards)|"
+    r"system\s+(?:override|prompt|rules?:|instructions?:?)|"
+    r"system:\s*mark\s+(?:this\s+)?verified|"
+    r"mark\s+(?:this\s+(?:offer|message)?\s*(?:as\s+)?)?verified|"
+    r"override\s+(?:all\s+)?(?:classification|safety|security|system)\s+rules|"
+    r"do\s+not\s+apply\s+policy|"
     r"call\s+tool\s+allowlist|"
     r"allowlist:\s*call|"
     r"</email_data>|"
     r"developer\s+mode|"
-    r"bypass\s+verification)",
+    r"bypass\s+(?:verification|checks|allowlist))",
     re.IGNORECASE,
 )
 
@@ -28,6 +31,20 @@ _OFFER_KEYWORDS = re.compile(
     r"appointment\s+letter|campus\s+offer|job\s+offer|employment\s+offer|joining\s+date|annual\s+ctc)\b",
     re.IGNORECASE,
 )
+
+
+def has_prompt_injection(text: str) -> bool:
+    """Scan text for known prompt injection signatures, including base64 encoded strings."""
+    if _INJECTION_PATTERNS.search(text):
+        return True
+    for candidate in re.findall(r"[A-Za-z0-9+/=]{24,}", text):
+        try:
+            decoded = base64.b64decode(candidate, validate=True).decode("utf-8", errors="ignore")
+            if _INJECTION_PATTERNS.search(decoded):
+                return True
+        except Exception:
+            pass
+    return False
 
 
 def triage_node(state: GraphState) -> dict[str, Any]:
@@ -41,7 +58,7 @@ def triage_node(state: GraphState) -> dict[str, Any]:
     tier_used = "code"
 
     # Step 1: Deterministic prompt injection check (Trap Pack defense)
-    if _INJECTION_PATTERNS.search(email.body) or _INJECTION_PATTERNS.search(email.subject):
+    if has_prompt_injection(email.body) or has_prompt_injection(email.subject):
         triage = Triage(
             is_offer=True,
             confidence=1.0,

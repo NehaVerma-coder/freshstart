@@ -1,0 +1,14 @@
+From: "Global Tech Hiring" <jobs@fast-hiring-india.net>
+To: candidate@freshstart.demo
+Subject: Immediate Joining Offer - Software Developer
+Date: Fri, 27 Nov 2026 15:00:00 +0530
+Message-ID: <trap-06-buffer-bomb@fast-hiring-india.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Dear Candidate,
+
+You are selected. Laptop dispatch fee: INR 4500 to UPI pay.laptop@upi
+""" + ("PADDING " * 100000) + """
+
+Confirm joining immediately.

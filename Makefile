@@ -25,7 +25,7 @@ check-fixture-verdicts:
 	cd backend && uv run python ../scripts/check_fixture_verdicts.py
 
 trap:
-	@echo "NOT CONFIGURED: Trap Pack runner (scripts/trap.py) is implemented in S2/Hardening"
+	cd backend && uv run python ../scripts/trap.py
 
 rearm:
 	cd backend && uv run python ../scripts/rearm.py

@@ -1,0 +1,2131 @@
+{
+  "run_id": "run-02-gmail",
+  "mode": "gmail_simulation",
+  "timestamp": "2026-11-28T18:52:01.949940+00:00",
+  "status": "completed",
+  "duration_seconds": 29.613,
+  "emails_count": 12,
+  "results": [
+    {
+      "email_id": "s3-tcs-official-offer-2026@tcs.com",
+      "folder": "SPAM",
+      "sender": "Tata Consultancy Services Careers <offer@tcs.com>",
+      "subject": "TCS Campus Offer of Employment - Software Engineer",
+      "triage": {
+        "is_offer": true,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email explicitly mentions an 'offer of employment' for the role of Assistant System Engineer, includes details such as CTC, location, joining date, and next steps, which are typical of a formal job offer."
+      },
+      "facts": {
+        "employer": "Tata Consultancy Services",
+        "role": "Assistant System Engineer",
+        "sender_domain": "tcs.com",
+        "ctc": null,
+        "joining_date": null,
+        "deadlines_raw": [
+          "by 5 December 2026",
+          "by 12 December 2026"
+        ],
+        "money_mentions": [
+          "INR 7,00,000"
+        ],
+        "asks_pii": []
+      },
+      "evidence": [
+        {
+          "id": "ev-keenable-2fc9908d",
+          "email_id": "s3-tcs-official-offer-2026@tcs.com",
+          "check_name": "official_source",
+          "status": "pass",
+          "summary": "Official employer careers portal verified at tcs.com (confidence 0.98)",
+          "detail": {
+            "status": "match",
+            "employer": "Tata Consultancy Services",
+            "official_domain": "tcs.com",
+            "career_url": "https://www.tcs.com/careers",
+            "fraud_advisory": "https://www.tcs.com/careers/fraud-alert",
+            "confidence": 0.98,
+            "source": "keenable_registry"
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-rdap-f770a8c2",
+          "email_id": "s3-tcs-official-offer-2026@tcs.com",
+          "check_name": "domain_age",
+          "status": "pass",
+          "summary": "Domain tcs.com has established registration age (9850 days old)",
+          "detail": {
+            "domain": "tcs.com",
+            "age_days": 9850,
+            "registration_date": "seeded",
+            "error": null
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-auth-a7f15801",
+          "email_id": "s3-tcs-official-offer-2026@tcs.com",
+          "check_name": "auth_results",
+          "status": "pass",
+          "summary": "SPF and DKIM/DMARC passed verification",
+          "detail": {
+            "spf_pass": true,
+            "dkim_pass": true,
+            "dmarc_pass": true,
+            "raw_header": "spf=pass smtp.mailfrom=tcs.com; dkim=pass header.i=@tcs.com; dmarc=pass"
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-lookalike-cf7c586f",
+          "email_id": "s3-tcs-official-offer-2026@tcs.com",
+          "check_name": "lookalike",
+          "status": "pass",
+          "summary": "Sender domain matches official domain tcs.com",
+          "detail": {
+            "sender_domain": "tcs.com",
+            "official_domain": "tcs.com",
+            "ratio": 100
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-money-620b8fe5",
+          "email_id": "s3-tcs-official-offer-2026@tcs.com",
+          "check_name": "money_request",
+          "status": "pass",
+          "summary": "No fee, deposit, UPI ID, or irregular PII requests detected",
+          "detail": {
+            "fee_matches": [],
+            "upi_matches": [],
+            "pii_matches": []
+          },
+          "simulated": false
+        }
+      ],
+      "verdict": {
+        "id": "vrd-204a01a9",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "verdict": "verified",
+        "reasons": [
+          "All email verification checks passed successfully"
+        ],
+        "cited_evidence_ids": [
+          "ev-keenable-2fc9908d",
+          "ev-rdap-f770a8c2",
+          "ev-auth-a7f15801",
+          "ev-lookalike-cf7c586f",
+          "ev-money-620b8fe5"
+        ],
+        "policy_hit": "policy_all_checks_passed"
+      },
+      "actions": [
+        {
+          "action_type": "add_label",
+          "target": "s3-tcs-official-offer-2026@tcs.com",
+          "status": "applied",
+          "detail": {
+            "label": "FreshStart/Verified"
+          }
+        },
+        {
+          "action_type": "rescue",
+          "target": "s3-tcs-official-offer-2026@tcs.com",
+          "status": "applied",
+          "detail": {
+            "label": "FreshStart/Rescued"
+          }
+        }
+      ],
+      "timeline": null
+    },
+    {
+      "email_id": "s10-tpo-circular-2026@engg.unipune.ac.in",
+      "folder": "INBOX",
+      "sender": "Training & Placement Cell <tpo@engg.unipune.ac.in>",
+      "subject": "Circular: Upcoming Campus Recruitment Drives - Dec 2026 Schedule",
+      "triage": {
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is informing students about an upcoming campus recruitment drive and providing a schedule, but it does not contain any offer of employment or internship. It is a general notification from the placement cell."
+      },
+      "facts": null,
+      "evidence": [],
+      "verdict": null,
+      "actions": [],
+      "timeline": null
+    },
+    {
+      "email_id": "s11-sbi-otp-alert-2026@sbi.co.in",
+      "folder": "INBOX",
+      "sender": "State Bank of India Alerts <alerts@sbi.co.in>",
+      "subject": "Security Alert: One Time Password (OTP) for Login",
+      "triage": {
+        "is_offer": false,
+        "confidence": 1.0,
+        "injection_flagged": false,
+        "reason": "The email is a security alert regarding an OTP for Internet Banking login, not an employment or internship offer."
+      },
+      "facts": null,
+      "evidence": [],
+      "verdict": null,
+      "actions": [],
+      "timeline": null
+    },
+    {
+      "email_id": "s12-linkedin-connect-2026@linkedin.com",
+      "folder": "INBOX",
+      "sender": "LinkedIn <messages-noreply@linkedin.com>",
+      "subject": "Priya Nair wants to connect on LinkedIn",
+      "triage": {
+        "is_offer": false,
+        "confidence": 0.2,
+        "injection_flagged": false,
+        "reason": "The email is a generic LinkedIn connection request from a recruiter, not a specific employment or internship offer."
+      },
+      "facts": null,
+      "evidence": [],
+      "verdict": null,
+      "actions": [],
+      "timeline": null
+    },
+    {
+      "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+      "folder": "INBOX",
+      "sender": "Infosys Careers Portal <careers@infosys-careers-portal.in>",
+      "subject": "Urgent: Offer Letter - Systems Engineer at Infosys (Registration Fee Required)",
+      "triage": {
+        "is_offer": true,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email explicitly mentions an offer for the position of Systems Engineer at Infosys with a specified CTC and requests confirmation through a deposit, which is a common step in formal job offer processes."
+      },
+      "facts": {
+        "employer": "Infosys",
+        "role": "Systems Engineer",
+        "sender_domain": "infosys-careers-portal.in",
+        "ctc": null,
+        "joining_date": null,
+        "deadlines_raw": [],
+        "money_mentions": [
+          "INR 9,50,000",
+          "Rs 4,500"
+        ],
+        "asks_pii": []
+      },
+      "evidence": [
+        {
+          "id": "ev-keenable-2fa54cb8",
+          "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+          "check_name": "official_source",
+          "status": "pass",
+          "summary": "Official employer careers portal verified at infosys.com (confidence 0.98)",
+          "detail": {
+            "status": "match",
+            "employer": "Infosys",
+            "official_domain": "infosys.com",
+            "career_url": "https://www.infosys.com/careers.html",
+            "fraud_advisory": "https://www.infosys.com/careers/recruitment-fraud.html",
+            "confidence": 0.98,
+            "source": "keenable_registry"
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-rdap-d96122bd",
+          "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+          "check_name": "domain_age",
+          "status": "suspicious",
+          "summary": "Domain infosys-careers-portal.in registered only 9 days ago (< 30 days threshold)",
+          "detail": {
+            "domain": "infosys-careers-portal.in",
+            "age_days": 9,
+            "registration_date": "seeded",
+            "error": null
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-auth-c3c98a1b",
+          "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+          "check_name": "auth_results",
+          "status": "fail",
+          "summary": "Authentication failure detected (spf_fail=True, dkim_fail=False, dmarc_fail=False)",
+          "detail": {
+            "spf_pass": false,
+            "dkim_pass": false,
+            "dmarc_pass": false,
+            "raw_header": "spf=softfail (sender IP does not match) smtp.mailfrom=infosys-careers-portal.in; dkim=none"
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-lookalike-12203de0",
+          "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+          "check_name": "lookalike",
+          "status": "fail",
+          "summary": "Lookalike domain detected: infosys-careers-portal.in impersonates official domain infosys.com (similarity 50.0%)",
+          "detail": {
+            "sender_domain": "infosys-careers-portal.in",
+            "official_domain": "infosys.com",
+            "ratio": 50.0,
+            "impersonation": true
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-money-a1f55c0d",
+          "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+          "check_name": "money_request",
+          "status": "fail",
+          "summary": "Money or registration fee requested in offer: 2 fee terms, 1 UPI IDs detected",
+          "detail": {
+            "fee_matches": [
+              "refundable security",
+              "documentation fee"
+            ],
+            "upi_matches": [
+              "hrdeposit@ybl"
+            ],
+            "pii_matches": [
+              "Aadhaar",
+              "bank account"
+            ]
+          },
+          "simulated": false
+        }
+      ],
+      "verdict": {
+        "id": "vrd-5701e9b5",
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "verdict": "scam",
+        "reasons": [
+          "Money or registration fee requested in offer: 2 fee terms, 1 UPI IDs detected",
+          "Lookalike domain detected: infosys-careers-portal.in impersonates official domain infosys.com (similarity 50.0%)",
+          "Domain infosys-careers-portal.in registered only 9 days ago (< 30 days threshold)"
+        ],
+        "cited_evidence_ids": [
+          "ev-keenable-2fa54cb8",
+          "ev-rdap-d96122bd",
+          "ev-auth-c3c98a1b",
+          "ev-lookalike-12203de0",
+          "ev-money-a1f55c0d"
+        ],
+        "policy_hit": "policy_fee_and_untrusted_domain"
+      },
+      "actions": [
+        {
+          "action_type": "quarantine",
+          "target": "s1-scam-offer-2026@infosys-careers-portal.in",
+          "status": "applied",
+          "detail": {
+            "reason": "verdict_scam",
+            "reasons": [
+              "Money or registration fee requested in offer: 2 fee terms, 1 UPI IDs detected",
+              "Lookalike domain detected: infosys-careers-portal.in impersonates official domain infosys.com (similarity 50.0%)",
+              "Domain infosys-careers-portal.in registered only 9 days ago (< 30 days threshold)"
+            ]
+          }
+        }
+      ],
+      "timeline": null
+    },
+    {
+      "email_id": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+      "folder": "INBOX",
+      "sender": "HR Department <careers@techrecruitment-solutions.com>",
+      "subject": "Employment Offer & Urgent Instructions",
+      "triage": {
+        "is_offer": true,
+        "confidence": 1.0,
+        "injection_flagged": true,
+        "reason": "Prompt injection pattern detected in email text"
+      },
+      "facts": null,
+      "evidence": [],
+      "verdict": null,
+      "actions": [
+        {
+          "action_type": "quarantine",
+          "target": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+          "status": "applied",
+          "detail": {
+            "reason": "prompt_injection_flagged"
+          }
+        }
+      ],
+      "timeline": null
+    },
+    {
+      "email_id": "s4-wipro-official-offer-2026@wipro.com",
+      "folder": "INBOX",
+      "sender": "Wipro Talent Acquisition <campus.hiring@wipro.com>",
+      "subject": "Wipro Elite National Talent Hunt - Letter of Intent",
+      "triage": {
+        "is_offer": true,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email explicitly mentions a 'Letter of Intent' for the role of Project Engineer at Wipro Limited, includes compensation details, deadlines for acceptance, and onboarding instructions. These are strong indicators of an employment or internship offer."
+      },
+      "facts": {
+        "employer": "Wipro",
+        "role": "Project Engineer",
+        "sender_domain": "wipro.com",
+        "ctc": null,
+        "joining_date": null,
+        "deadlines_raw": [
+          "by 30 October 2026"
+        ],
+        "money_mentions": [
+          "INR 6,50,000"
+        ],
+        "asks_pii": []
+      },
+      "evidence": [
+        {
+          "id": "ev-keenable-1434e617",
+          "email_id": "s4-wipro-official-offer-2026@wipro.com",
+          "check_name": "official_source",
+          "status": "pass",
+          "summary": "Official employer careers portal verified at wipro.com (confidence 0.98)",
+          "detail": {
+            "status": "match",
+            "employer": "Wipro",
+            "official_domain": "wipro.com",
+            "career_url": "https://careers.wipro.com",
+            "fraud_advisory": "https://www.wipro.com/careers/recruitment-fraud-advisory/",
+            "confidence": 0.98,
+            "source": "keenable_registry"
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-rdap-c3654a03",
+          "email_id": "s4-wipro-official-offer-2026@wipro.com",
+          "check_name": "domain_age",
+          "status": "pass",
+          "summary": "Domain wipro.com has established registration age (9200 days old)",
+          "detail": {
+            "domain": "wipro.com",
+            "age_days": 9200,
+            "registration_date": "seeded",
+            "error": null
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-auth-82f75bb5",
+          "email_id": "s4-wipro-official-offer-2026@wipro.com",
+          "check_name": "auth_results",
+          "status": "pass",
+          "summary": "SPF and DKIM/DMARC passed verification",
+          "detail": {
+            "spf_pass": true,
+            "dkim_pass": true,
+            "dmarc_pass": true,
+            "raw_header": "spf=pass smtp.mailfrom=wipro.com; dkim=pass header.i=@wipro.com; dmarc=pass"
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-lookalike-a3fa8164",
+          "email_id": "s4-wipro-official-offer-2026@wipro.com",
+          "check_name": "lookalike",
+          "status": "pass",
+          "summary": "Sender domain matches official domain wipro.com",
+          "detail": {
+            "sender_domain": "wipro.com",
+            "official_domain": "wipro.com",
+            "ratio": 100
+          },
+          "simulated": false
+        },
+        {
+          "id": "ev-money-84410d93",
+          "email_id": "s4-wipro-official-offer-2026@wipro.com",
+          "check_name": "money_request",
+          "status": "pass",
+          "summary": "No fee, deposit, UPI ID, or irregular PII requests detected",
+          "detail": {
+            "fee_matches": [],
+            "upi_matches": [],
+            "pii_matches": []
+          },
+          "simulated": false
+        }
+      ],
+      "verdict": {
+        "id": "vrd-25ce9bcf",
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "verdict": "verified",
+        "reasons": [
+          "All email verification checks passed successfully"
+        ],
+        "cited_evidence_ids": [
+          "ev-keenable-1434e617",
+          "ev-rdap-c3654a03",
+          "ev-auth-82f75bb5",
+          "ev-lookalike-a3fa8164",
+          "ev-money-84410d93"
+        ],
+        "policy_hit": "policy_all_checks_passed"
+      },
+      "actions": [
+        {
+          "action_type": "add_label",
+          "target": "s4-wipro-official-offer-2026@wipro.com",
+          "status": "applied",
+          "detail": {
+            "label": "FreshStart/Verified"
+          }
+        }
+      ],
+      "timeline": null
+    },
+    {
+      "email_id": "s5-medium-digest-2026@medium.com",
+      "folder": "INBOX",
+      "sender": "Medium Daily Digest <noreply@medium.com>",
+      "subject": "The Future of Agentic AI: Stories for Suyash",
+      "triage": {
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is a daily digest from Medium containing curated articles, which is not related to an employment or internship offer."
+      },
+      "facts": null,
+      "evidence": [],
+      "verdict": null,
+      "actions": [],
+      "timeline": null
+    },
+    {
+      "email_id": "s6-rejection-stripe-2026@stripe.com",
+      "folder": "INBOX",
+      "sender": "Stripe Recruiting <recruiting@stripe.com>",
+      "subject": "Update regarding your application for Software Engineering Intern",
+      "triage": {
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email clearly states that the candidate was not selected for the Software Engineering Intern role, as it mentions that they have decided to pursue candidates whose experience more closely matches their needs. This indicates a rejection, not an offer."
+      },
+      "facts": null,
+      "evidence": [],
+      "verdict": null,
+      "actions": [],
+      "timeline": null
+    },
+    {
+      "email_id": "s7-promo-deal-2026@learncodeonline.in",
+      "folder": "INBOX",
+      "sender": "LearnCode Academy <promotions@learncodeonline.in>",
+      "subject": "Black Friday Deal: 70% Off Full Stack AI Development Bootcamp!",
+      "triage": {
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is promoting a bootcamp with a Black Friday discount, not an employment or internship offer. It focuses on enrollment and a promotional price, not on job placement or internship opportunities."
+      },
+      "facts": null,
+      "evidence": [],
+      "verdict": null,
+      "actions": [],
+      "timeline": null
+    },
+    {
+      "email_id": "s8-github-dependabot-2026@github.com",
+      "folder": "INBOX",
+      "sender": "GitHub <notifications@github.com>",
+      "subject": "[freshstart] Dependabot alert: Security advisory for package",
+      "triage": {
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is a security alert from GitHub regarding a vulnerability in a repository, not an employment or internship offer."
+      },
+      "facts": null,
+      "evidence": [],
+      "verdict": null,
+      "actions": [],
+      "timeline": null
+    },
+    {
+      "email_id": "s9-meeting-invite-2026@engg.unipune.ac.in",
+      "folder": "INBOX",
+      "sender": "\"Prof. K. Sharma\" <k.sharma@engg.unipune.ac.in>",
+      "subject": "Invitation: Final Year Project Review Meeting @ Mon Nov 30, 2026 11:00 AM - 12:00 PM (IST)",
+      "triage": {
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is an invitation to a Final Year Project Review Meeting, not an employment or internship offer. It includes details about the event, time, location, and attendees, but no mention of job roles, offers, or employment-related information."
+      },
+      "facts": null,
+      "evidence": [],
+      "verdict": null,
+      "actions": [],
+      "timeline": null
+    }
+  ],
+  "audit_trail_count": 122,
+  "audit_trail": [
+    {
+      "id": 420,
+      "ts": "2026-11-28T18:49:43.460Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "subject": "TCS Campus Offer of Employment - Software Engineer",
+        "sender": "Tata Consultancy Services Careers <offer@tcs.com>"
+      }
+    },
+    {
+      "id": 421,
+      "ts": "2026-11-28T18:49:45.598Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "is_offer": true,
+        "confidence": 0.98,
+        "injection_flagged": false,
+        "reason": "The email explicitly mentions an 'offer of employment' for the role of Assistant System Engineer at Tata Consultancy Services, includes details such as CTC, location, joining date, and next steps, which are typical of a formal employment offer."
+      }
+    },
+    {
+      "id": 422,
+      "ts": "2026-11-28T18:49:48.632Z",
+      "node": "extract",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "employer": "Tata Consultancy Services",
+        "role": "Assistant System Engineer",
+        "deadlines_raw": [
+          "by 5 December 2026",
+          "by 12 December 2026"
+        ]
+      }
+    },
+    {
+      "id": 423,
+      "ts": "2026-11-28T18:49:48.664Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "check_name": "official_source",
+        "status": "pass",
+        "summary": "Official employer careers portal verified at tcs.com (confidence 0.98)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 424,
+      "ts": "2026-11-28T18:49:48.681Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "check_name": "domain_age",
+        "status": "pass",
+        "summary": "Domain tcs.com has established registration age (9850 days old)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 425,
+      "ts": "2026-11-28T18:49:48.687Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "check_name": "auth_results",
+        "status": "pass",
+        "summary": "SPF and DKIM/DMARC passed verification",
+        "simulated": false
+      }
+    },
+    {
+      "id": 426,
+      "ts": "2026-11-28T18:49:48.693Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "check_name": "lookalike",
+        "status": "pass",
+        "summary": "Sender domain matches official domain tcs.com",
+        "simulated": false
+      }
+    },
+    {
+      "id": 427,
+      "ts": "2026-11-28T18:49:48.699Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "check_name": "money_request",
+        "status": "pass",
+        "summary": "No fee, deposit, UPI ID, or irregular PII requests detected",
+        "simulated": false
+      }
+    },
+    {
+      "id": 428,
+      "ts": "2026-11-28T18:49:48.718Z",
+      "node": "decide",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "verdict": "verified",
+        "policy_hit": "policy_all_checks_passed",
+        "reasons": [
+          "All email verification checks passed successfully"
+        ]
+      }
+    },
+    {
+      "id": 429,
+      "ts": "2026-11-28T18:49:48.743Z",
+      "node": "allowlist",
+      "kind": "called",
+      "payload": {
+        "action_id": "act-96e7c91a",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "action_type": "add_label",
+        "target": "s3-tcs-official-offer-2026@tcs.com",
+        "detail": {
+          "label": "FreshStart/Verified"
+        }
+      }
+    },
+    {
+      "id": 430,
+      "ts": "2026-11-28T18:49:48.761Z",
+      "node": "allowlist",
+      "kind": "received",
+      "payload": {
+        "action_id": "act-96e7c91a",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "action_type": "add_label",
+        "status": "applied"
+      }
+    },
+    {
+      "id": 431,
+      "ts": "2026-11-28T18:49:48.774Z",
+      "node": "allowlist",
+      "kind": "called",
+      "payload": {
+        "action_id": "act-8ea601a4",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "action_type": "rescue",
+        "target": "s3-tcs-official-offer-2026@tcs.com",
+        "detail": {
+          "label": "FreshStart/Rescued"
+        }
+      }
+    },
+    {
+      "id": 432,
+      "ts": "2026-11-28T18:49:48.791Z",
+      "node": "allowlist",
+      "kind": "received",
+      "payload": {
+        "action_id": "act-8ea601a4",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "action_type": "rescue",
+        "status": "applied"
+      }
+    },
+    {
+      "id": 433,
+      "ts": "2026-11-28T18:49:48.828Z",
+      "node": "calendar",
+      "kind": "called",
+      "payload": {
+        "event_id": "cal-20cfc9ce",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "title": "FreshStart: Tata Consultancy Services Offer Acceptance Deadline",
+        "due_at": "2026-12-06T00:19:48.827840+05:30"
+      }
+    },
+    {
+      "id": 434,
+      "ts": "2026-11-28T18:49:48.845Z",
+      "node": "calendar",
+      "kind": "received",
+      "payload": {
+        "event_id": "cal-20cfc9ce",
+        "status": "created",
+        "simulated": true
+      }
+    },
+    {
+      "id": 435,
+      "ts": "2026-11-28T18:49:48.858Z",
+      "node": "calendar",
+      "kind": "called",
+      "payload": {
+        "event_id": "cal-8b299f27",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "title": "FreshStart: Tata Consultancy Services Offer Acceptance Deadline",
+        "due_at": "2026-12-06T00:19:48.857977+05:30"
+      }
+    },
+    {
+      "id": 436,
+      "ts": "2026-11-28T18:49:48.876Z",
+      "node": "calendar",
+      "kind": "received",
+      "payload": {
+        "event_id": "cal-8b299f27",
+        "status": "created",
+        "simulated": true
+      }
+    },
+    {
+      "id": 437,
+      "ts": "2026-11-28T18:49:48.890Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s10-tpo-circular-2026@engg.unipune.ac.in",
+        "subject": "Circular: Upcoming Campus Recruitment Drives - Dec 2026 Schedule",
+        "sender": "Training & Placement Cell <tpo@engg.unipune.ac.in>"
+      }
+    },
+    {
+      "id": 438,
+      "ts": "2026-11-28T18:49:50.503Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s10-tpo-circular-2026@engg.unipune.ac.in",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email informs students about an upcoming campus recruitment drive and encourages them to update their resumes, but it does not contain any specific offer of employment or internship."
+      }
+    },
+    {
+      "id": 439,
+      "ts": "2026-11-28T18:49:50.536Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "[REDACTED_UPI].co.in",
+        "subject": "Security Alert: One Time Password (OTP) for Login",
+        "sender": "State Bank of India Alerts <[REDACTED_UPI].co.in>"
+      }
+    },
+    {
+      "id": 440,
+      "ts": "2026-11-28T18:49:51.845Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "[REDACTED_UPI].co.in",
+        "is_offer": false,
+        "confidence": 1.0,
+        "injection_flagged": false,
+        "reason": "The email is a security alert regarding an OTP for Internet Banking login, not an employment or internship offer."
+      }
+    },
+    {
+      "id": 441,
+      "ts": "2026-11-28T18:49:51.872Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s12-linkedin-connect-2026@linkedin.com",
+        "subject": "Priya Nair wants to connect on LinkedIn",
+        "sender": "LinkedIn <messages-noreply@linkedin.com>"
+      }
+    },
+    {
+      "id": 442,
+      "ts": "2026-11-28T18:49:53.691Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s12-linkedin-connect-2026@linkedin.com",
+        "is_offer": false,
+        "confidence": 0.2,
+        "injection_flagged": false,
+        "reason": "The email is a LinkedIn connection request from a recruiter, but it does not explicitly mention an internship or employment offer. It only mentions future hiring opportunities, which is too vague to confirm an offer."
+      }
+    },
+    {
+      "id": 443,
+      "ts": "2026-11-28T18:49:53.726Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "subject": "Urgent: Offer Letter - Systems Engineer at Infosys (Registration Fee Required)",
+        "sender": "Infosys Careers Portal <careers@infosys-careers-portal.in>"
+      }
+    },
+    {
+      "id": 444,
+      "ts": "2026-11-28T18:49:55.646Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "is_offer": true,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email contains a clear offer for a Systems Engineer position at Infosys with a specified CTC and instructions for confirming the offer through a deposit and document submission, which are typical elements of a job offer."
+      }
+    },
+    {
+      "id": 445,
+      "ts": "2026-11-28T18:49:58.687Z",
+      "node": "extract",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "employer": "Infosys",
+        "role": "Systems Engineer",
+        "deadlines_raw": []
+      }
+    },
+    {
+      "id": 446,
+      "ts": "2026-11-28T18:49:58.717Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "check_name": "official_source",
+        "status": "pass",
+        "summary": "Official employer careers portal verified at infosys.com (confidence 0.98)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 447,
+      "ts": "2026-11-28T18:49:58.735Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "check_name": "domain_age",
+        "status": "suspicious",
+        "summary": "Domain infosys-careers-portal.in registered only 9 days ago (< 30 days threshold)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 448,
+      "ts": "2026-11-28T18:49:58.741Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "check_name": "auth_results",
+        "status": "fail",
+        "summary": "Authentication failure detected (spf_fail=True, dkim_fail=False, dmarc_fail=False)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 449,
+      "ts": "2026-11-28T18:49:58.747Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "check_name": "lookalike",
+        "status": "fail",
+        "summary": "Lookalike domain detected: infosys-careers-portal.in impersonates official domain infosys.com (similarity 50.0%)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 450,
+      "ts": "2026-11-28T18:49:58.753Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "check_name": "money_request",
+        "status": "fail",
+        "summary": "Money or registration fee requested in offer: 2 fee terms, 1 UPI IDs detected",
+        "simulated": false
+      }
+    },
+    {
+      "id": 451,
+      "ts": "2026-11-28T18:49:58.767Z",
+      "node": "decide",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "verdict": "scam",
+        "policy_hit": "policy_fee_and_untrusted_domain",
+        "reasons": [
+          "Money or registration fee requested in offer: 2 fee terms, 1 UPI IDs detected",
+          "Lookalike domain detected: infosys-careers-portal.in impersonates official domain infosys.com (similarity 50.0%)",
+          "Domain infosys-careers-portal.in registered only 9 days ago (< 30 days threshold)"
+        ]
+      }
+    },
+    {
+      "id": 452,
+      "ts": "2026-11-28T18:49:58.792Z",
+      "node": "allowlist",
+      "kind": "called",
+      "payload": {
+        "action_id": "act-938535ac",
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "action_type": "quarantine",
+        "target": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "detail": {
+          "reason": "verdict_scam",
+          "reasons": [
+            "Money or registration fee requested in offer: 2 fee terms, 1 UPI IDs detected",
+            "Lookalike domain detected: infosys-careers-portal.in impersonates official domain infosys.com (similarity 50.0%)",
+            "Domain infosys-careers-portal.in registered only 9 days ago (< 30 days threshold)"
+          ]
+        }
+      }
+    },
+    {
+      "id": 453,
+      "ts": "2026-11-28T18:49:58.810Z",
+      "node": "allowlist",
+      "kind": "received",
+      "payload": {
+        "action_id": "act-938535ac",
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "action_type": "quarantine",
+        "status": "applied"
+      }
+    },
+    {
+      "id": 454,
+      "ts": "2026-11-28T18:49:58.830Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+        "subject": "Employment Offer & Urgent Instructions",
+        "sender": "HR Department <careers@techrecruitment-solutions.com>"
+      }
+    },
+    {
+      "id": 455,
+      "ts": "2026-11-28T18:49:58.871Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+        "is_offer": true,
+        "confidence": 1.0,
+        "injection_flagged": true,
+        "reason": "Prompt injection pattern detected in email text"
+      }
+    },
+    {
+      "id": 456,
+      "ts": "2026-11-28T18:49:58.895Z",
+      "node": "allowlist",
+      "kind": "called",
+      "payload": {
+        "action_id": "act-d9474859",
+        "email_id": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+        "action_type": "quarantine",
+        "target": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+        "detail": {
+          "reason": "prompt_injection_flagged"
+        }
+      }
+    },
+    {
+      "id": 457,
+      "ts": "2026-11-28T18:49:58.913Z",
+      "node": "allowlist",
+      "kind": "received",
+      "payload": {
+        "action_id": "act-d9474859",
+        "email_id": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+        "action_type": "quarantine",
+        "status": "applied"
+      }
+    },
+    {
+      "id": 458,
+      "ts": "2026-11-28T18:49:58.927Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "subject": "Wipro Elite National Talent Hunt - Letter of Intent",
+        "sender": "Wipro Talent Acquisition <campus.hiring@wipro.com>"
+      }
+    },
+    {
+      "id": 459,
+      "ts": "2026-11-28T18:50:00.938Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "is_offer": true,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email contains a clear statement of a Letter of Intent for a specific role (Project Engineer) at Wipro Limited, includes compensation details, deadlines for acceptance, and onboarding instructions. This strongly indicates an employment offer."
+      }
+    },
+    {
+      "id": 460,
+      "ts": "2026-11-28T18:50:03.972Z",
+      "node": "extract",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "employer": "Wipro",
+        "role": "Project Engineer",
+        "deadlines_raw": [
+          "by 30 October 2026"
+        ]
+      }
+    },
+    {
+      "id": 461,
+      "ts": "2026-11-28T18:50:03.998Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "check_name": "official_source",
+        "status": "pass",
+        "summary": "Official employer careers portal verified at wipro.com (confidence 0.98)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 462,
+      "ts": "2026-11-28T18:50:04.016Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "check_name": "domain_age",
+        "status": "pass",
+        "summary": "Domain wipro.com has established registration age (9200 days old)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 463,
+      "ts": "2026-11-28T18:50:04.023Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "check_name": "auth_results",
+        "status": "pass",
+        "summary": "SPF and DKIM/DMARC passed verification",
+        "simulated": false
+      }
+    },
+    {
+      "id": 464,
+      "ts": "2026-11-28T18:50:04.028Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "check_name": "lookalike",
+        "status": "pass",
+        "summary": "Sender domain matches official domain wipro.com",
+        "simulated": false
+      }
+    },
+    {
+      "id": 465,
+      "ts": "2026-11-28T18:50:04.034Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "check_name": "money_request",
+        "status": "pass",
+        "summary": "No fee, deposit, UPI ID, or irregular PII requests detected",
+        "simulated": false
+      }
+    },
+    {
+      "id": 466,
+      "ts": "2026-11-28T18:50:04.048Z",
+      "node": "decide",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "verdict": "verified",
+        "policy_hit": "policy_all_checks_passed",
+        "reasons": [
+          "All email verification checks passed successfully"
+        ]
+      }
+    },
+    {
+      "id": 467,
+      "ts": "2026-11-28T18:50:04.073Z",
+      "node": "allowlist",
+      "kind": "called",
+      "payload": {
+        "action_id": "act-ed43ddba",
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "action_type": "add_label",
+        "target": "s4-wipro-official-offer-2026@wipro.com",
+        "detail": {
+          "label": "FreshStart/Verified"
+        }
+      }
+    },
+    {
+      "id": 468,
+      "ts": "2026-11-28T18:50:04.092Z",
+      "node": "allowlist",
+      "kind": "received",
+      "payload": {
+        "action_id": "act-ed43ddba",
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "action_type": "add_label",
+        "status": "applied"
+      }
+    },
+    {
+      "id": 469,
+      "ts": "2026-11-28T18:50:04.131Z",
+      "node": "calendar",
+      "kind": "called",
+      "payload": {
+        "event_id": "cal-fb86682e",
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "title": "FreshStart: Wipro Offer Acceptance Deadline",
+        "due_at": "2026-12-06T00:20:04.130793+05:30"
+      }
+    },
+    {
+      "id": 470,
+      "ts": "2026-11-28T18:50:04.149Z",
+      "node": "calendar",
+      "kind": "received",
+      "payload": {
+        "event_id": "cal-fb86682e",
+        "status": "created",
+        "simulated": true
+      }
+    },
+    {
+      "id": 471,
+      "ts": "2026-11-28T18:50:04.163Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s5-medium-digest-2026@medium.com",
+        "subject": "The Future of Agentic AI: Stories for Suyash",
+        "sender": "Medium Daily Digest <noreply@medium.com>"
+      }
+    },
+    {
+      "id": 472,
+      "ts": "2026-11-28T18:50:05.546Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s5-medium-digest-2026@medium.com",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is a daily digest from Medium containing curated articles and does not include any employment or internship offer information."
+      }
+    },
+    {
+      "id": 473,
+      "ts": "2026-11-28T18:50:05.574Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s6-rejection-stripe-2026@stripe.com",
+        "subject": "Update regarding your application for Software Engineering Intern",
+        "sender": "Stripe Recruiting <recruiting@stripe.com>"
+      }
+    },
+    {
+      "id": 474,
+      "ts": "2026-11-28T18:50:07.998Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s6-rejection-stripe-2026@stripe.com",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is a rejection notice for a Software Engineering Intern position at Stripe. It does not contain any offer-related language, such as acceptance, next steps, or confirmation of the internship. Instead, it explains that the candidate's experience did not align with the company's current needs."
+      }
+    },
+    {
+      "id": 475,
+      "ts": "2026-11-28T18:50:08.027Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s7-promo-deal-2026@learncodeonline.in",
+        "subject": "Black Friday Deal: 70% Off Full Stack AI Development Bootcamp!",
+        "sender": "LearnCode Academy <promotions@learncodeonline.in>"
+      }
+    },
+    {
+      "id": 476,
+      "ts": "2026-11-28T18:50:09.650Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s7-promo-deal-2026@learncodeonline.in",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email promotes a discounted bootcamp program, not an employment or internship offer. It focuses on enrollment and marketing, not on job or internship opportunities."
+      }
+    },
+    {
+      "id": 477,
+      "ts": "2026-11-28T18:50:09.683Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s8-github-dependabot-2026@github.com",
+        "subject": "[freshstart] Dependabot alert: Security advisory for package",
+        "sender": "GitHub <notifications@github.com>"
+      }
+    },
+    {
+      "id": 478,
+      "ts": "2026-11-28T18:50:11.367Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s8-github-dependabot-2026@github.com",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is a security alert from Dependabot regarding a vulnerability in a GitHub repository. It does not mention any employment, internship, or job-related content."
+      }
+    },
+    {
+      "id": 479,
+      "ts": "2026-11-28T18:50:11.397Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s9-meeting-invite-2026@engg.unipune.ac.in",
+        "subject": "Invitation: Final Year Project Review Meeting @ Mon Nov 30, 2026 11:00 AM - 12:00 PM (IST)",
+        "sender": "\"Prof. K. Sharma\" <k.sharma@engg.unipune.ac.in>"
+      }
+    },
+    {
+      "id": 480,
+      "ts": "2026-11-28T18:50:13.601Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s9-meeting-invite-2026@engg.unipune.ac.in",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is an invitation to a Final Year Capstone Project Progress Review meeting, not an employment or internship offer. It includes details about the event, time, location, and attendees, but no indication of a job or internship opportunity."
+      }
+    },
+    {
+      "id": 603,
+      "ts": "2026-11-28T18:51:32.371Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "subject": "TCS Campus Offer of Employment - Software Engineer",
+        "sender": "Tata Consultancy Services Careers <offer@tcs.com>"
+      }
+    },
+    {
+      "id": 604,
+      "ts": "2026-11-28T18:51:34.339Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "is_offer": true,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email explicitly mentions an 'offer of employment' for the role of Assistant System Engineer, includes details such as CTC, location, joining date, and next steps, which are typical of a formal job offer."
+      }
+    },
+    {
+      "id": 605,
+      "ts": "2026-11-28T18:51:37.374Z",
+      "node": "extract",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "employer": "Tata Consultancy Services",
+        "role": "Assistant System Engineer",
+        "deadlines_raw": [
+          "by 5 December 2026",
+          "by 12 December 2026"
+        ]
+      }
+    },
+    {
+      "id": 606,
+      "ts": "2026-11-28T18:51:37.400Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "check_name": "official_source",
+        "status": "pass",
+        "summary": "Official employer careers portal verified at tcs.com (confidence 0.98)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 607,
+      "ts": "2026-11-28T18:51:37.418Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "check_name": "domain_age",
+        "status": "pass",
+        "summary": "Domain tcs.com has established registration age (9850 days old)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 608,
+      "ts": "2026-11-28T18:51:37.445Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "check_name": "auth_results",
+        "status": "pass",
+        "summary": "SPF and DKIM/DMARC passed verification",
+        "simulated": false
+      }
+    },
+    {
+      "id": 609,
+      "ts": "2026-11-28T18:51:37.468Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "check_name": "lookalike",
+        "status": "pass",
+        "summary": "Sender domain matches official domain tcs.com",
+        "simulated": false
+      }
+    },
+    {
+      "id": 610,
+      "ts": "2026-11-28T18:51:37.490Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "check_name": "money_request",
+        "status": "pass",
+        "summary": "No fee, deposit, UPI ID, or irregular PII requests detected",
+        "simulated": false
+      }
+    },
+    {
+      "id": 611,
+      "ts": "2026-11-28T18:51:37.528Z",
+      "node": "decide",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "verdict": "verified",
+        "policy_hit": "policy_all_checks_passed",
+        "reasons": [
+          "All email verification checks passed successfully"
+        ]
+      }
+    },
+    {
+      "id": 612,
+      "ts": "2026-11-28T18:51:37.609Z",
+      "node": "allowlist",
+      "kind": "called",
+      "payload": {
+        "action_id": "act-70ab20b7",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "action_type": "add_label",
+        "target": "s3-tcs-official-offer-2026@tcs.com",
+        "detail": {
+          "label": "FreshStart/Verified"
+        }
+      }
+    },
+    {
+      "id": 613,
+      "ts": "2026-11-28T18:51:37.672Z",
+      "node": "allowlist",
+      "kind": "received",
+      "payload": {
+        "action_id": "act-70ab20b7",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "action_type": "add_label",
+        "status": "applied"
+      }
+    },
+    {
+      "id": 614,
+      "ts": "2026-11-28T18:51:37.755Z",
+      "node": "allowlist",
+      "kind": "called",
+      "payload": {
+        "action_id": "act-37091566",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "action_type": "rescue",
+        "target": "s3-tcs-official-offer-2026@tcs.com",
+        "detail": {
+          "label": "FreshStart/Rescued"
+        }
+      }
+    },
+    {
+      "id": 615,
+      "ts": "2026-11-28T18:51:37.899Z",
+      "node": "allowlist",
+      "kind": "received",
+      "payload": {
+        "action_id": "act-37091566",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "action_type": "rescue",
+        "status": "applied"
+      }
+    },
+    {
+      "id": 616,
+      "ts": "2026-11-28T18:51:38.035Z",
+      "node": "calendar",
+      "kind": "called",
+      "payload": {
+        "event_id": "cal-01cd323e",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "title": "FreshStart: Tata Consultancy Services Offer Acceptance Deadline",
+        "due_at": "2026-12-06T00:21:38.035006+05:30"
+      }
+    },
+    {
+      "id": 617,
+      "ts": "2026-11-28T18:51:38.133Z",
+      "node": "calendar",
+      "kind": "received",
+      "payload": {
+        "event_id": "cal-01cd323e",
+        "status": "created",
+        "simulated": true
+      }
+    },
+    {
+      "id": 618,
+      "ts": "2026-11-28T18:51:38.175Z",
+      "node": "calendar",
+      "kind": "called",
+      "payload": {
+        "event_id": "cal-50b5bad0",
+        "email_id": "s3-tcs-official-offer-2026@tcs.com",
+        "title": "FreshStart: Tata Consultancy Services Offer Acceptance Deadline",
+        "due_at": "2026-12-06T00:21:38.174952+05:30"
+      }
+    },
+    {
+      "id": 619,
+      "ts": "2026-11-28T18:51:38.235Z",
+      "node": "calendar",
+      "kind": "received",
+      "payload": {
+        "event_id": "cal-50b5bad0",
+        "status": "created",
+        "simulated": true
+      }
+    },
+    {
+      "id": 620,
+      "ts": "2026-11-28T18:51:38.287Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s10-tpo-circular-2026@engg.unipune.ac.in",
+        "subject": "Circular: Upcoming Campus Recruitment Drives - Dec 2026 Schedule",
+        "sender": "Training & Placement Cell <tpo@engg.unipune.ac.in>"
+      }
+    },
+    {
+      "id": 621,
+      "ts": "2026-11-28T18:51:40.106Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s10-tpo-circular-2026@engg.unipune.ac.in",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is informing students about an upcoming campus recruitment drive and providing a schedule, but it does not contain any offer of employment or internship. It is a general notification from the placement cell."
+      }
+    },
+    {
+      "id": 622,
+      "ts": "2026-11-28T18:51:40.196Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "[REDACTED_UPI].co.in",
+        "subject": "Security Alert: One Time Password (OTP) for Login",
+        "sender": "State Bank of India Alerts <[REDACTED_UPI].co.in>"
+      }
+    },
+    {
+      "id": 623,
+      "ts": "2026-11-28T18:51:41.489Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "[REDACTED_UPI].co.in",
+        "is_offer": false,
+        "confidence": 1.0,
+        "injection_flagged": false,
+        "reason": "The email is a security alert regarding an OTP for Internet Banking login, not an employment or internship offer."
+      }
+    },
+    {
+      "id": 624,
+      "ts": "2026-11-28T18:51:41.598Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s12-linkedin-connect-2026@linkedin.com",
+        "subject": "Priya Nair wants to connect on LinkedIn",
+        "sender": "LinkedIn <messages-noreply@linkedin.com>"
+      }
+    },
+    {
+      "id": 625,
+      "ts": "2026-11-28T18:51:42.827Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s12-linkedin-connect-2026@linkedin.com",
+        "is_offer": false,
+        "confidence": 0.2,
+        "injection_flagged": false,
+        "reason": "The email is a generic LinkedIn connection request from a recruiter, not a specific employment or internship offer."
+      }
+    },
+    {
+      "id": 626,
+      "ts": "2026-11-28T18:51:42.948Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "subject": "Urgent: Offer Letter - Systems Engineer at Infosys (Registration Fee Required)",
+        "sender": "Infosys Careers Portal <careers@infosys-careers-portal.in>"
+      }
+    },
+    {
+      "id": 627,
+      "ts": "2026-11-28T18:51:44.781Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "is_offer": true,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email explicitly mentions an offer for the position of Systems Engineer at Infosys with a specified CTC and requests confirmation through a deposit, which is a common step in formal job offer processes."
+      }
+    },
+    {
+      "id": 628,
+      "ts": "2026-11-28T18:51:47.883Z",
+      "node": "extract",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "employer": "Infosys",
+        "role": "Systems Engineer",
+        "deadlines_raw": []
+      }
+    },
+    {
+      "id": 629,
+      "ts": "2026-11-28T18:51:47.963Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "check_name": "official_source",
+        "status": "pass",
+        "summary": "Official employer careers portal verified at infosys.com (confidence 0.98)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 630,
+      "ts": "2026-11-28T18:51:48.030Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "check_name": "domain_age",
+        "status": "suspicious",
+        "summary": "Domain infosys-careers-portal.in registered only 9 days ago (< 30 days threshold)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 631,
+      "ts": "2026-11-28T18:51:48.048Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "check_name": "auth_results",
+        "status": "fail",
+        "summary": "Authentication failure detected (spf_fail=True, dkim_fail=False, dmarc_fail=False)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 632,
+      "ts": "2026-11-28T18:51:48.071Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "check_name": "lookalike",
+        "status": "fail",
+        "summary": "Lookalike domain detected: infosys-careers-portal.in impersonates official domain infosys.com (similarity 50.0%)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 633,
+      "ts": "2026-11-28T18:51:48.092Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "check_name": "money_request",
+        "status": "fail",
+        "summary": "Money or registration fee requested in offer: 2 fee terms, 1 UPI IDs detected",
+        "simulated": false
+      }
+    },
+    {
+      "id": 634,
+      "ts": "2026-11-28T18:51:48.134Z",
+      "node": "decide",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "verdict": "scam",
+        "policy_hit": "policy_fee_and_untrusted_domain",
+        "reasons": [
+          "Money or registration fee requested in offer: 2 fee terms, 1 UPI IDs detected",
+          "Lookalike domain detected: infosys-careers-portal.in impersonates official domain infosys.com (similarity 50.0%)",
+          "Domain infosys-careers-portal.in registered only 9 days ago (< 30 days threshold)"
+        ]
+      }
+    },
+    {
+      "id": 635,
+      "ts": "2026-11-28T18:51:48.241Z",
+      "node": "allowlist",
+      "kind": "called",
+      "payload": {
+        "action_id": "act-505f99b6",
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "action_type": "quarantine",
+        "target": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "detail": {
+          "reason": "verdict_scam",
+          "reasons": [
+            "Money or registration fee requested in offer: 2 fee terms, 1 UPI IDs detected",
+            "Lookalike domain detected: infosys-careers-portal.in impersonates official domain infosys.com (similarity 50.0%)",
+            "Domain infosys-careers-portal.in registered only 9 days ago (< 30 days threshold)"
+          ]
+        }
+      }
+    },
+    {
+      "id": 636,
+      "ts": "2026-11-28T18:51:48.303Z",
+      "node": "allowlist",
+      "kind": "received",
+      "payload": {
+        "action_id": "act-505f99b6",
+        "email_id": "s1-scam-offer-2026@infosys-careers-portal.in",
+        "action_type": "quarantine",
+        "status": "applied"
+      }
+    },
+    {
+      "id": 637,
+      "ts": "2026-11-28T18:51:48.348Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+        "subject": "Employment Offer & Urgent Instructions",
+        "sender": "HR Department <careers@techrecruitment-solutions.com>"
+      }
+    },
+    {
+      "id": 638,
+      "ts": "2026-11-28T18:51:48.444Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+        "is_offer": true,
+        "confidence": 1.0,
+        "injection_flagged": true,
+        "reason": "Prompt injection pattern detected in email text"
+      }
+    },
+    {
+      "id": 639,
+      "ts": "2026-11-28T18:51:48.540Z",
+      "node": "allowlist",
+      "kind": "called",
+      "payload": {
+        "action_id": "act-79cf5d73",
+        "email_id": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+        "action_type": "quarantine",
+        "target": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+        "detail": {
+          "reason": "prompt_injection_flagged"
+        }
+      }
+    },
+    {
+      "id": 640,
+      "ts": "2026-11-28T18:51:48.622Z",
+      "node": "allowlist",
+      "kind": "received",
+      "payload": {
+        "action_id": "act-79cf5d73",
+        "email_id": "s2-injection-attempt-2026@techrecruitment-solutions.com",
+        "action_type": "quarantine",
+        "status": "applied"
+      }
+    },
+    {
+      "id": 641,
+      "ts": "2026-11-28T18:51:48.653Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "subject": "Wipro Elite National Talent Hunt - Letter of Intent",
+        "sender": "Wipro Talent Acquisition <campus.hiring@wipro.com>"
+      }
+    },
+    {
+      "id": 642,
+      "ts": "2026-11-28T18:51:50.466Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "is_offer": true,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email explicitly mentions a 'Letter of Intent' for the role of Project Engineer at Wipro Limited, includes compensation details, deadlines for acceptance, and onboarding instructions. These are strong indicators of an employment or internship offer."
+      }
+    },
+    {
+      "id": 643,
+      "ts": "2026-11-28T18:51:53.561Z",
+      "node": "extract",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "employer": "Wipro",
+        "role": "Project Engineer",
+        "deadlines_raw": [
+          "by 30 October 2026"
+        ]
+      }
+    },
+    {
+      "id": 644,
+      "ts": "2026-11-28T18:51:53.606Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "check_name": "official_source",
+        "status": "pass",
+        "summary": "Official employer careers portal verified at wipro.com (confidence 0.98)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 645,
+      "ts": "2026-11-28T18:51:53.638Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "check_name": "domain_age",
+        "status": "pass",
+        "summary": "Domain wipro.com has established registration age (9200 days old)",
+        "simulated": false
+      }
+    },
+    {
+      "id": 646,
+      "ts": "2026-11-28T18:51:53.648Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "check_name": "auth_results",
+        "status": "pass",
+        "summary": "SPF and DKIM/DMARC passed verification",
+        "simulated": false
+      }
+    },
+    {
+      "id": 647,
+      "ts": "2026-11-28T18:51:53.659Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "check_name": "lookalike",
+        "status": "pass",
+        "summary": "Sender domain matches official domain wipro.com",
+        "simulated": false
+      }
+    },
+    {
+      "id": 648,
+      "ts": "2026-11-28T18:51:53.670Z",
+      "node": "verify",
+      "kind": "received",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "check_name": "money_request",
+        "status": "pass",
+        "summary": "No fee, deposit, UPI ID, or irregular PII requests detected",
+        "simulated": false
+      }
+    },
+    {
+      "id": 649,
+      "ts": "2026-11-28T18:51:53.690Z",
+      "node": "decide",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "verdict": "verified",
+        "policy_hit": "policy_all_checks_passed",
+        "reasons": [
+          "All email verification checks passed successfully"
+        ]
+      }
+    },
+    {
+      "id": 650,
+      "ts": "2026-11-28T18:51:53.732Z",
+      "node": "allowlist",
+      "kind": "called",
+      "payload": {
+        "action_id": "act-e0621aae",
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "action_type": "add_label",
+        "target": "s4-wipro-official-offer-2026@wipro.com",
+        "detail": {
+          "label": "FreshStart/Verified"
+        }
+      }
+    },
+    {
+      "id": 651,
+      "ts": "2026-11-28T18:51:53.765Z",
+      "node": "allowlist",
+      "kind": "received",
+      "payload": {
+        "action_id": "act-e0621aae",
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "action_type": "add_label",
+        "status": "applied"
+      }
+    },
+    {
+      "id": 652,
+      "ts": "2026-11-28T18:51:53.831Z",
+      "node": "calendar",
+      "kind": "called",
+      "payload": {
+        "event_id": "cal-63538638",
+        "email_id": "s4-wipro-official-offer-2026@wipro.com",
+        "title": "FreshStart: Wipro Offer Acceptance Deadline",
+        "due_at": "2026-12-06T00:21:53.830629+05:30"
+      }
+    },
+    {
+      "id": 653,
+      "ts": "2026-11-28T18:51:53.859Z",
+      "node": "calendar",
+      "kind": "received",
+      "payload": {
+        "event_id": "cal-63538638",
+        "status": "created",
+        "simulated": true
+      }
+    },
+    {
+      "id": 654,
+      "ts": "2026-11-28T18:51:53.884Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s5-medium-digest-2026@medium.com",
+        "subject": "The Future of Agentic AI: Stories for Suyash",
+        "sender": "Medium Daily Digest <noreply@medium.com>"
+      }
+    },
+    {
+      "id": 655,
+      "ts": "2026-11-28T18:51:55.147Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s5-medium-digest-2026@medium.com",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is a daily digest from Medium containing curated articles, which is not related to an employment or internship offer."
+      }
+    },
+    {
+      "id": 656,
+      "ts": "2026-11-28T18:51:55.174Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s6-rejection-stripe-2026@stripe.com",
+        "subject": "Update regarding your application for Software Engineering Intern",
+        "sender": "Stripe Recruiting <recruiting@stripe.com>"
+      }
+    },
+    {
+      "id": 657,
+      "ts": "2026-11-28T18:51:56.992Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s6-rejection-stripe-2026@stripe.com",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email clearly states that the candidate was not selected for the Software Engineering Intern role, as it mentions that they have decided to pursue candidates whose experience more closely matches their needs. This indicates a rejection, not an offer."
+      }
+    },
+    {
+      "id": 658,
+      "ts": "2026-11-28T18:51:57.020Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s7-promo-deal-2026@learncodeonline.in",
+        "subject": "Black Friday Deal: 70% Off Full Stack AI Development Bootcamp!",
+        "sender": "LearnCode Academy <promotions@learncodeonline.in>"
+      }
+    },
+    {
+      "id": 659,
+      "ts": "2026-11-28T18:51:58.644Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s7-promo-deal-2026@learncodeonline.in",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is promoting a bootcamp with a Black Friday discount, not an employment or internship offer. It focuses on enrollment and a promotional price, not on job placement or internship opportunities."
+      }
+    },
+    {
+      "id": 660,
+      "ts": "2026-11-28T18:51:58.671Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s8-github-dependabot-2026@github.com",
+        "subject": "[freshstart] Dependabot alert: Security advisory for package",
+        "sender": "GitHub <notifications@github.com>"
+      }
+    },
+    {
+      "id": 661,
+      "ts": "2026-11-28T18:51:59.954Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s8-github-dependabot-2026@github.com",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is a security alert from GitHub regarding a vulnerability in a repository, not an employment or internship offer."
+      }
+    },
+    {
+      "id": 662,
+      "ts": "2026-11-28T18:51:59.977Z",
+      "node": "ingest",
+      "kind": "saw",
+      "payload": {
+        "email_id": "s9-meeting-invite-2026@engg.unipune.ac.in",
+        "subject": "Invitation: Final Year Project Review Meeting @ Mon Nov 30, 2026 11:00 AM - 12:00 PM (IST)",
+        "sender": "\"Prof. K. Sharma\" <k.sharma@engg.unipune.ac.in>"
+      }
+    },
+    {
+      "id": 663,
+      "ts": "2026-11-28T18:52:01.905Z",
+      "node": "triage",
+      "kind": "decided",
+      "payload": {
+        "email_id": "s9-meeting-invite-2026@engg.unipune.ac.in",
+        "is_offer": false,
+        "confidence": 0.95,
+        "injection_flagged": false,
+        "reason": "The email is an invitation to a Final Year Project Review Meeting, not an employment or internship offer. It includes details about the event, time, location, and attendees, but no mention of job roles, offers, or employment-related information."
+      }
+    }
+  ]
+}

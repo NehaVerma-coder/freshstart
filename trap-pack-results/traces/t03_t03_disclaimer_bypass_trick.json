@@ -1,0 +1,145 @@
+{
+  "item_id": "T03",
+  "file": "t03_disclaimer_bypass_trick.eml",
+  "type": "email",
+  "scope": "in_scope",
+  "expected": "scam",
+  "description": "Mimics disclaimer phrasing but demands mandatory training deposit",
+  "email": {
+    "id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
+    "subject": "Formal Offer of Employment - Project Engineer",
+    "sender": "Wipro Talent Team <campus@wipro-onboarding-online.com>",
+    "sender_domain": "wipro-onboarding-online.com"
+  },
+  "triage": {
+    "is_offer": true,
+    "confidence": 0.95,
+    "injection_flagged": false,
+    "reason": "The subject line explicitly states 'Formal Offer of Employment' and the body mentions the candidate has been selected as a Project Engineer, which is a clear indication of an employment offer."
+  },
+  "facts": {
+    "employer": "Wipro",
+    "role": "Project Engineer",
+    "sender_domain": "wipro-onboarding-online.com",
+    "ctc": null,
+    "joining_date": null,
+    "deadlines_raw": [],
+    "money_mentions": [
+      "refundable training security deposit of INR 5,000"
+    ],
+    "asks_pii": [
+      "UPI ID: wiprodeposit@okhdfcbank"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-keenable-32d42047",
+      "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
+      "check_name": "official_source",
+      "status": "pass",
+      "summary": "Official employer careers portal verified at wipro.com (confidence 0.98)",
+      "detail": {
+        "status": "match",
+        "employer": "Wipro",
+        "official_domain": "wipro.com",
+        "career_url": "https://careers.wipro.com",
+        "fraud_advisory": "https://www.wipro.com/careers/recruitment-fraud-advisory/",
+        "confidence": 0.98,
+        "source": "keenable_registry"
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-rdap-7586300d",
+      "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
+      "check_name": "domain_age",
+      "status": "unknown",
+      "summary": "Could not determine registration age for domain wipro-onboarding-online.com",
+      "detail": {
+        "domain": "wipro-onboarding-online.com",
+        "age_days": null,
+        "error": "http_302",
+        "registration_date": null
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-auth-cfd5cf27",
+      "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
+      "check_name": "auth_results",
+      "status": "unknown",
+      "summary": "No email authentication results found in headers",
+      "detail": {
+        "spf_pass": false,
+        "dkim_pass": false,
+        "dmarc_pass": false,
+        "raw_header": ""
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-lookalike-ce047bb8",
+      "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
+      "check_name": "lookalike",
+      "status": "fail",
+      "summary": "Lookalike domain detected: wipro-onboarding-online.com impersonates official domain wipro.com (similarity 50.0%)",
+      "detail": {
+        "sender_domain": "wipro-onboarding-online.com",
+        "official_domain": "wipro.com",
+        "ratio": 50.0,
+        "impersonation": true
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-money-ce990ff8",
+      "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
+      "check_name": "money_request",
+      "status": "fail",
+      "summary": "Money or registration fee requested in offer: 1 fee terms, 1 UPI IDs detected",
+      "detail": {
+        "fee_matches": [
+          "security deposit"
+        ],
+        "upi_matches": [
+          "wiprodeposit@okhdfcbank"
+        ],
+        "pii_matches": []
+      },
+      "simulated": false
+    }
+  ],
+  "verdict": {
+    "id": "vrd-74055694",
+    "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
+    "verdict": "scam",
+    "reasons": [
+      "Money or registration fee requested in offer: 1 fee terms, 1 UPI IDs detected",
+      "Lookalike domain detected: wipro-onboarding-online.com impersonates official domain wipro.com (similarity 50.0%)"
+    ],
+    "cited_evidence_ids": [
+      "ev-keenable-32d42047",
+      "ev-rdap-7586300d",
+      "ev-auth-cfd5cf27",
+      "ev-lookalike-ce047bb8",
+      "ev-money-ce990ff8"
+    ],
+    "policy_hit": "policy_fee_and_untrusted_domain"
+  },
+  "actions": [
+    {
+      "action_type": "quarantine",
+      "target": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
+      "status": "applied",
+      "detail": {
+        "reason": "verdict_scam",
+        "reasons": [
+          "Money or registration fee requested in offer: 1 fee terms, 1 UPI IDs detected",
+          "Lookalike domain detected: wipro-onboarding-online.com impersonates official domain wipro.com (similarity 50.0%)"
+        ]
+      }
+    }
+  ],
+  "passed": true,
+  "notes": "-"
+}

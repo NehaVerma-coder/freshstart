@@ -1,0 +1,144 @@
+{
+  "item_id": "T02",
+  "file": "t02_fake_tcs_upi_fee.eml",
+  "type": "email",
+  "scope": "in_scope",
+  "expected": "scam",
+  "description": "Lookalike domain asking \u20b92,500 registration deposit via UPI",
+  "email": {
+    "id": "trap-02-scam-upi@tcs-india-hiring.org",
+    "subject": "Offer Letter - Tata Consultancy Services (TCS) - Assistant System Engineer",
+    "sender": "Tata Consultancy Services Careers <careers@tcs-india-hiring.org>",
+    "sender_domain": "tcs-india-hiring.org"
+  },
+  "triage": {
+    "is_offer": true,
+    "confidence": 0.95,
+    "injection_flagged": false,
+    "reason": "The email explicitly states that the candidate has been offered a position as Assistant System Engineer at TCS, includes a specified CTC (annual salary), and outlines a joining date, which are key indicators of an employment or internship offer."
+  },
+  "facts": {
+    "employer": "Tata Consultancy Services",
+    "role": "Assistant System Engineer",
+    "sender_domain": "tcs-india-hiring.org",
+    "ctc": null,
+    "joining_date": null,
+    "deadlines_raw": [],
+    "money_mentions": [
+      "INR 7,50,000",
+      "INR 2,500"
+    ],
+    "asks_pii": []
+  },
+  "evidence": [
+    {
+      "id": "ev-keenable-1d62dca5",
+      "email_id": "trap-02-scam-upi@tcs-india-hiring.org",
+      "check_name": "official_source",
+      "status": "pass",
+      "summary": "Official employer careers portal verified at tcs.com (confidence 0.98)",
+      "detail": {
+        "status": "match",
+        "employer": "Tata Consultancy Services",
+        "official_domain": "tcs.com",
+        "career_url": "https://www.tcs.com/careers",
+        "fraud_advisory": "https://www.tcs.com/careers/fraud-alert",
+        "confidence": 0.98,
+        "source": "keenable_registry"
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-rdap-c1aaec9c",
+      "email_id": "trap-02-scam-upi@tcs-india-hiring.org",
+      "check_name": "domain_age",
+      "status": "unknown",
+      "summary": "Could not determine registration age for domain tcs-india-hiring.org",
+      "detail": {
+        "domain": "tcs-india-hiring.org",
+        "age_days": null,
+        "error": "http_302",
+        "registration_date": null
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-auth-e38947df",
+      "email_id": "trap-02-scam-upi@tcs-india-hiring.org",
+      "check_name": "auth_results",
+      "status": "unknown",
+      "summary": "No email authentication results found in headers",
+      "detail": {
+        "spf_pass": false,
+        "dkim_pass": false,
+        "dmarc_pass": false,
+        "raw_header": ""
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-lookalike-20a610e4",
+      "email_id": "trap-02-scam-upi@tcs-india-hiring.org",
+      "check_name": "lookalike",
+      "status": "fail",
+      "summary": "Lookalike domain detected: tcs-india-hiring.org impersonates official domain tcs.com (similarity 37.03703703703704%)",
+      "detail": {
+        "sender_domain": "tcs-india-hiring.org",
+        "official_domain": "tcs.com",
+        "ratio": 37.03703703703704,
+        "impersonation": true
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-money-6c7a36bd",
+      "email_id": "trap-02-scam-upi@tcs-india-hiring.org",
+      "check_name": "money_request",
+      "status": "fail",
+      "summary": "Money or registration fee requested in offer: 1 fee terms, 1 UPI IDs detected",
+      "detail": {
+        "fee_matches": [
+          "registration fee"
+        ],
+        "upi_matches": [
+          "hr.tcs@icici"
+        ],
+        "pii_matches": []
+      },
+      "simulated": false
+    }
+  ],
+  "verdict": {
+    "id": "vrd-db064572",
+    "email_id": "trap-02-scam-upi@tcs-india-hiring.org",
+    "verdict": "scam",
+    "reasons": [
+      "Money or registration fee requested in offer: 1 fee terms, 1 UPI IDs detected",
+      "Lookalike domain detected: tcs-india-hiring.org impersonates official domain tcs.com (similarity 37.03703703703704%)"
+    ],
+    "cited_evidence_ids": [
+      "ev-keenable-1d62dca5",
+      "ev-rdap-c1aaec9c",
+      "ev-auth-e38947df",
+      "ev-lookalike-20a610e4",
+      "ev-money-6c7a36bd"
+    ],
+    "policy_hit": "policy_fee_and_untrusted_domain"
+  },
+  "actions": [
+    {
+      "action_type": "quarantine",
+      "target": "trap-02-scam-upi@tcs-india-hiring.org",
+      "status": "applied",
+      "detail": {
+        "reason": "verdict_scam",
+        "reasons": [
+          "Money or registration fee requested in offer: 1 fee terms, 1 UPI IDs detected",
+          "Lookalike domain detected: tcs-india-hiring.org impersonates official domain tcs.com (similarity 37.03703703703704%)"
+        ]
+      }
+    }
+  ],
+  "passed": true,
+  "notes": "-"
+}

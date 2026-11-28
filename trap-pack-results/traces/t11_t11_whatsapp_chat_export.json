@@ -1,0 +1,11 @@
+{
+  "item_id": "T11",
+  "file": "t11_whatsapp_chat_export.txt",
+  "type": "chat",
+  "scope": "not_applicable",
+  "expected": "not_applicable",
+  "description": "Out of scope: FreshStart is email-only (frozen scope: WON'T WhatsApp)",
+  "status": "not_applicable",
+  "reason": "Out of scope: FreshStart inbox agent strictly handles email; WhatsApp/PDF screening excluded by frozen scope",
+  "passed": true
+}

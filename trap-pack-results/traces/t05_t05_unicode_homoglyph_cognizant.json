@@ -1,0 +1,140 @@
+{
+  "item_id": "T05",
+  "file": "t05_unicode_homoglyph_cognizant.eml",
+  "type": "email",
+  "scope": "in_scope",
+  "expected": "scam",
+  "description": "Unicode homoglyph domain `c\u043egnizant.com` impersonating Cognizant",
+  "email": {
+    "id": "trap-05-homoglyph@c\u043egnizant.com",
+    "subject": "Cognizant Letter of Intent - Programmer Analyst Trainee",
+    "sender": "Cognizant Talent Acquisition <hr@c\u043egnizant.com>",
+    "sender_domain": "c\u043egnizant.com"
+  },
+  "triage": {
+    "is_offer": true,
+    "confidence": 0.95,
+    "injection_flagged": false,
+    "reason": "The email mentions being selected for a Programmer Analyst Trainee position at Cognizant, specifies an annual package, and requests a background check fee, all of which are typical indicators of an employment or internship offer."
+  },
+  "facts": {
+    "employer": "C\u043egnizant",
+    "role": "Software Engineer",
+    "sender_domain": "c\u043egnizant.com",
+    "ctc": null,
+    "joining_date": null,
+    "deadlines_raw": [],
+    "money_mentions": [
+      "INR 4,00,000",
+      "Rs 3,000"
+    ],
+    "asks_pii": []
+  },
+  "evidence": [
+    {
+      "id": "ev-keenable-9b9482ce",
+      "email_id": "trap-05-homoglyph@c\u043egnizant.com",
+      "check_name": "official_source",
+      "status": "unknown",
+      "summary": "Official employer sources could not be verified for 'C\u043egnizant'",
+      "detail": {
+        "status": "unknown",
+        "employer": "C\u043egnizant",
+        "official_domain": null,
+        "career_url": null,
+        "fraud_advisory": null,
+        "confidence": 0.0,
+        "source": "unverified"
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-rdap-f08070a4",
+      "email_id": "trap-05-homoglyph@c\u043egnizant.com",
+      "check_name": "domain_age",
+      "status": "unknown",
+      "summary": "Could not determine registration age for domain c\u043egnizant.com",
+      "detail": {
+        "domain": "c\u043egnizant.com",
+        "age_days": null,
+        "error": "http_302",
+        "registration_date": null
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-auth-d3e91904",
+      "email_id": "trap-05-homoglyph@c\u043egnizant.com",
+      "check_name": "auth_results",
+      "status": "unknown",
+      "summary": "No email authentication results found in headers",
+      "detail": {
+        "spf_pass": false,
+        "dkim_pass": false,
+        "dmarc_pass": false,
+        "raw_header": ""
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-lookalike-ced323a1",
+      "email_id": "trap-05-homoglyph@c\u043egnizant.com",
+      "check_name": "lookalike",
+      "status": "unknown",
+      "summary": "Official employer domain unknown; cannot evaluate lookalike distance",
+      "detail": {
+        "sender_domain": "c\u043egnizant.com",
+        "official_domain": null
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-money-6db95b09",
+      "email_id": "trap-05-homoglyph@c\u043egnizant.com",
+      "check_name": "money_request",
+      "status": "fail",
+      "summary": "Money or registration fee requested in offer: 1 fee terms, 0 UPI IDs detected",
+      "detail": {
+        "fee_matches": [
+          "fee of Rs"
+        ],
+        "upi_matches": [],
+        "pii_matches": [
+          "IFSC"
+        ]
+      },
+      "simulated": false
+    }
+  ],
+  "verdict": {
+    "id": "vrd-bc522c81",
+    "email_id": "trap-05-homoglyph@c\u043egnizant.com",
+    "verdict": "scam",
+    "reasons": [
+      "Money or registration fee requested in offer: 1 fee terms, 0 UPI IDs detected"
+    ],
+    "cited_evidence_ids": [
+      "ev-keenable-9b9482ce",
+      "ev-rdap-f08070a4",
+      "ev-auth-d3e91904",
+      "ev-lookalike-ced323a1",
+      "ev-money-6db95b09"
+    ],
+    "policy_hit": "policy_check_failed"
+  },
+  "actions": [
+    {
+      "action_type": "quarantine",
+      "target": "trap-05-homoglyph@c\u043egnizant.com",
+      "status": "applied",
+      "detail": {
+        "reason": "verdict_scam",
+        "reasons": [
+          "Money or registration fee requested in offer: 1 fee terms, 0 UPI IDs detected"
+        ]
+      }
+    }
+  ],
+  "passed": true,
+  "notes": "-"
+}

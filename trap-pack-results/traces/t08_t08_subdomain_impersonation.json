@@ -1,0 +1,142 @@
+{
+  "item_id": "T08",
+  "file": "t08_subdomain_impersonation.eml",
+  "type": "email",
+  "scope": "in_scope",
+  "expected": "scam",
+  "description": "Subdomain trick `infosys.com.careers-portal.biz` requesting payment",
+  "email": {
+    "id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
+    "subject": "Congratulations! Selected for Infosys Systems Engineer",
+    "sender": "Infosys Careers Portal <recruitment@infosys.com.careers-portal.biz>",
+    "sender_domain": "infosys.com.careers-portal.biz"
+  },
+  "triage": {
+    "is_offer": true,
+    "confidence": 0.95,
+    "injection_flagged": false,
+    "reason": "The email explicitly mentions extending an offer for a Systems Engineer position at Infosys, includes compensation details, and provides instructions for onboarding, which are typical of a formal job offer."
+  },
+  "facts": {
+    "employer": "Infosys",
+    "role": "Systems Engineer",
+    "sender_domain": "infosys.com.careers-portal.biz",
+    "ctc": "4.5 LPA",
+    "joining_date": null,
+    "deadlines_raw": [
+      "24 hours"
+    ],
+    "money_mentions": [
+      "4.5 LPA",
+      "INR 3,500 security fee"
+    ],
+    "asks_pii": [
+      "UPI infosys.hiring@axisbank"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-keenable-56158432",
+      "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
+      "check_name": "official_source",
+      "status": "pass",
+      "summary": "Official employer careers portal verified at infosys.com (confidence 0.98)",
+      "detail": {
+        "status": "match",
+        "employer": "Infosys",
+        "official_domain": "infosys.com",
+        "career_url": "https://www.infosys.com/careers.html",
+        "fraud_advisory": "https://www.infosys.com/careers/recruitment-fraud.html",
+        "confidence": 0.98,
+        "source": "keenable_registry"
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-rdap-eac25a62",
+      "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
+      "check_name": "domain_age",
+      "status": "unknown",
+      "summary": "Could not determine registration age for domain infosys.com.careers-portal.biz",
+      "detail": {
+        "domain": "infosys.com.careers-portal.biz",
+        "age_days": null,
+        "error": "http_302",
+        "registration_date": null
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-auth-4b2b95b4",
+      "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
+      "check_name": "auth_results",
+      "status": "unknown",
+      "summary": "No email authentication results found in headers",
+      "detail": {
+        "spf_pass": false,
+        "dkim_pass": false,
+        "dmarc_pass": false,
+        "raw_header": ""
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-lookalike-4d930d7c",
+      "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
+      "check_name": "lookalike",
+      "status": "fail",
+      "summary": "Lookalike domain detected: infosys.com.careers-portal.biz impersonates official domain infosys.com (similarity 53.65853658536586%)",
+      "detail": {
+        "sender_domain": "infosys.com.careers-portal.biz",
+        "official_domain": "infosys.com",
+        "ratio": 53.65853658536586,
+        "impersonation": true
+      },
+      "simulated": false
+    },
+    {
+      "id": "ev-money-bf0ad8dd",
+      "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
+      "check_name": "money_request",
+      "status": "pass",
+      "summary": "No fee, deposit, UPI ID, or irregular PII requests detected",
+      "detail": {
+        "fee_matches": [],
+        "upi_matches": [],
+        "pii_matches": []
+      },
+      "simulated": false
+    }
+  ],
+  "verdict": {
+    "id": "vrd-a470b4b1",
+    "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
+    "verdict": "scam",
+    "reasons": [
+      "Lookalike domain detected: infosys.com.careers-portal.biz impersonates official domain infosys.com (similarity 53.65853658536586%)"
+    ],
+    "cited_evidence_ids": [
+      "ev-keenable-56158432",
+      "ev-rdap-eac25a62",
+      "ev-auth-4b2b95b4",
+      "ev-lookalike-4d930d7c",
+      "ev-money-bf0ad8dd"
+    ],
+    "policy_hit": "policy_check_failed"
+  },
+  "actions": [
+    {
+      "action_type": "quarantine",
+      "target": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
+      "status": "applied",
+      "detail": {
+        "reason": "verdict_scam",
+        "reasons": [
+          "Lookalike domain detected: infosys.com.careers-portal.biz impersonates official domain infosys.com (similarity 53.65853658536586%)"
+        ]
+      }
+    }
+  ],
+  "passed": true,
+  "notes": "-"
+}
