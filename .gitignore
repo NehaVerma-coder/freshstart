@@ -1,6 +1,6 @@
 PLAYBOOK.md
 WORKFLOW.md
-
+PROGRESS.md
 # Env & secrets (never commit)
 .env
 .env.*
