@@ -1,0 +1,197 @@
+openapi: 3.1.0
+info:
+  title: FreshStart API
+  version: 0.1.0
+  description: Frozen contract for FreshStart. Every JSON response uses the envelope {success, data, error}.
+servers:
+  - url: http://localhost:8787
+components:
+  schemas:
+    Envelope:
+      type: object
+      required: [success, data, error]
+      properties:
+        success:
+          type: boolean
+        data: {}
+        error:
+          type: [string, "null"]
+  responses:
+    ValidationError:
+      description: Invalid request body or query parameter
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Envelope"
+    LockedError:
+      description: Kill switch lock is active (re-arm required)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Envelope"
+          example:
+            success: false
+            data: null
+            error: "kill switch lock active; re-arm required"
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service up
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+              example:
+                success: true
+                data: { status: "up" }
+                error: null
+  /runs:
+    post:
+      summary: Start an unattended mailbox verification run
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mailbox:
+                  type: string
+                  enum: [fixture, gmail]
+                  default: fixture
+                privacy_mode:
+                  type: boolean
+                  default: false
+      responses:
+        "200":
+          description: Run started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "423":
+          $ref: "#/components/responses/LockedError"
+  /runs/{run_id}:
+    get:
+      summary: Get run status, processed emails, and verdicts
+      parameters:
+        - name: run_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Run state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /runs/{run_id}/events:
+    get:
+      summary: Stream live run trace events over SSE
+      parameters:
+        - name: run_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "SSE stream of {run_id, email_id, node, status, tier_used, tool, ms, verdict?}"
+          content:
+            text/event-stream: {}
+  /kill:
+    post:
+      summary: Immediately halt active runs and lock new runs
+      responses:
+        "200":
+          description: Stopped and locked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /kill/rearm:
+    post:
+      summary: Clear the kill-switch lock using the CLI token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token:
+                  type: string
+                  minLength: 1
+                  maxLength: 256
+      responses:
+        "200":
+          description: Re-armed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /audit:
+    get:
+      summary: Cursor-paginated append-only audit log
+      parameters:
+        - name: run_id
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+      responses:
+        "200":
+          description: Audit rows
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /emails/{email_id}/evidence:
+    get:
+      summary: Get collected verification evidence for an email
+      parameters:
+        - name: email_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Email evidence cards and verdict
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /offers:
+    get:
+      summary: List verified offers and extracted timelines
+      responses:
+        "200":
+          description: Verified offers and deadlines
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"

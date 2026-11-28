@@ -1,0 +1,39 @@
+services:
+  api:
+    build:
+      context: ./backend
+    ports:
+      - "8787:8787"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SQLITE_PATH: /app/data/freshstart.db
+      LOCK_FILE_PATH: /app/data/.freshstart.lock
+      CORS_ORIGINS: http://localhost:3000
+      MODE: ${MODE:-live}
+      MAILBOX: ${MAILBOX:-fixture}
+      LLM_MOCK: ${LLM_MOCK:-0}
+    volumes:
+      - freshstart_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8787/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8787
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8787
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  freshstart_data:
