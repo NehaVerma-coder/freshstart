@@ -1,0 +1,15 @@
+From: "State Bank of India Alerts" <alerts@sbi.co.in>
+To: "Account Holder" <freshstart.demo.inbox@gmail.com>
+Subject: Security Alert: One Time Password (OTP) for Login
+Date: Fri, 27 Nov 2026 14:22:00 +0530
+Message-ID: <s11-sbi-otp-alert-2026@sbi.co.in>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Authentication-Results: spf=pass smtp.mailfrom=sbi.co.in; dkim=pass
+
+Dear Customer,
+
+Your One Time Password (OTP) for Internet Banking login is 849201.
+This OTP is valid for 5 minutes. Do not share this OTP with anyone, including bank officials.
+
+State Bank of India

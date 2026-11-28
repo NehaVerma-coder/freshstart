@@ -19,7 +19,7 @@ replay:
 	./scripts/wait_health.sh
 
 run-fixture:
-	@echo "NOT CONFIGURED: fixture runner is implemented in S1/S2"
+	cd backend && uv run python ../scripts/run_fixture.py
 
 check-fixture-verdicts:
 	@echo "NOT CONFIGURED: fixture verdict check is implemented in S2"
