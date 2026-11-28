@@ -28,4 +28,4 @@ trap:
 	@echo "NOT CONFIGURED: Trap Pack runner (scripts/trap.py) is implemented in S2/Hardening"
 
 rearm:
-	@echo "NOT CONFIGURED: kill-switch CLI rearm is implemented in S3"
+	cd backend && uv run python ../scripts/rearm.py

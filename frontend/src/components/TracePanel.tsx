@@ -13,36 +13,39 @@ export type TraceEvent = {
 };
 
 const tierStyle: Record<string, string> = {
-  groq: "bg-orange-100 text-orange-900",
-  gemini: "bg-blue-100 text-blue-900",
-  local: "bg-emerald-100 text-emerald-900",
-  mock: "bg-slate-200 text-slate-800",
+  groq: "bg-orange-950 text-orange-200 border border-orange-800",
+  gemini: "bg-blue-950 text-blue-200 border border-blue-800",
+  local: "bg-emerald-950 text-emerald-200 border border-emerald-800",
+  mock: "bg-zinc-800 text-zinc-200 border border-zinc-700",
+  code: "bg-zinc-800 text-zinc-200 border border-zinc-700",
+  policy: "bg-purple-950 text-purple-200 border border-purple-800",
 };
 
 export default function TracePanel({ events }: { events: TraceEvent[] }) {
   return (
     <aside
       aria-labelledby="trace-title"
-      className="w-full shrink-0 rounded-lg border bg-white p-4 text-sm md:w-80"
+      aria-live="polite"
+      className="w-full shrink-0 rounded-lg border border-zinc-800 bg-zinc-900/90 p-4 text-sm text-zinc-100 md:w-80"
     >
-      <h2 id="trace-title" className="mb-2 font-semibold text-slate-900">
+      <h2 id="trace-title" className="mb-2 font-semibold text-zinc-100">
         Agent trace
       </h2>
-      {events.length === 0 && <p className="text-slate-600">No run yet.</p>}
+      {events.length === 0 && <p className="text-zinc-300">No run yet.</p>}
       <ol aria-live="polite" aria-relevant="additions" className="space-y-1.5 font-mono text-xs">
         {events.map((ev, idx) => (
           <li key={`${ev.node}-${idx}`} className="flex items-center gap-2">
-            <span className="w-20 truncate font-medium text-slate-900">{ev.node}</span>
-            <span className={ev.status === "error" ? "text-red-700" : "text-slate-700"}>
+            <span className="w-20 truncate font-medium text-zinc-100">{ev.node}</span>
+            <span className={ev.status === "error" ? "text-rose-400 font-bold" : "text-zinc-300"}>
               {ev.status}
             </span>
-            {ev.tool && <span className="text-purple-800">{ev.tool}</span>}
+            {ev.tool && <span className="text-purple-300">{ev.tool}</span>}
             {ev.tier_used && (
-              <span className={`rounded px-1.5 py-0.5 ${tierStyle[ev.tier_used] ?? "bg-slate-100"}`}>
+              <span className={`rounded px-1.5 py-0.5 text-[10px] ${tierStyle[ev.tier_used] ?? "bg-zinc-800 text-zinc-200"}`}>
                 {ev.tier_used}
               </span>
             )}
-            {ev.ms > 0 && <span className="ml-auto text-slate-600">{ev.ms} ms</span>}
+            {ev.ms > 0 && <span className="ml-auto text-zinc-400">{ev.ms} ms</span>}
             {ev.error && <span className="sr-only">: {ev.error}</span>}
           </li>
         ))}

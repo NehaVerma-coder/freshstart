@@ -18,7 +18,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.agents.graph import run_mailbox
 from app.config import MAX_REQUEST_BYTES, get_settings
-from app.db import get_conn, init_db
+from app.db import get_conn, init_db, write_audit
 from app.mailbox.fixture import FixtureMailbox
 from app.mailbox.gmail import GmailMailbox
 from app.services import killswitch, trace
@@ -191,6 +191,17 @@ def create_app() -> FastAPI:
     @application.post("/kill")
     def kill_all() -> dict[str, Any]:
         token = killswitch.request_stop()
+        for task in list(_background_tasks):
+            if not task.done():
+                task.cancel()
+        with get_conn() as conn:
+            write_audit(
+                conn,
+                run_id="global",
+                node="killswitch",
+                kind="stopped",
+                payload={"reason": "emergency_kill_switch_triggered", "locked": True},
+            )
         return ok({"status": "stopped", "locked": True, "token": token})
 
     @application.post("/kill/rearm")
