@@ -6,7 +6,9 @@ import time
 from typing import Any
 
 from app.actions.allowlist import execute_action
+from app.actions.calendar import create_calendar_deadline
 from app.agents.schemas import Action, GraphState
+from app.db import get_conn
 from app.services import killswitch, trace
 
 
@@ -68,6 +70,33 @@ async def act_node(state: GraphState) -> dict[str, Any]:
                 detail={"label": "FreshStart/Rescued"},
             )
             actions.append(act_rescue)
+
+        facts = state.get("facts")
+        if facts:
+            with get_conn() as conn:
+                conn.execute(
+                    "INSERT OR REPLACE INTO offers "
+                    "(id, email_id, employer, role, stage, last_mail_at) "
+                    "VALUES (?, ?, ?, ?, ?, ?)",
+                    (
+                        f"off-{facts.employer.lower().replace(' ', '-')}",
+                        email.id,
+                        facts.employer,
+                        facts.role,
+                        "offer",
+                        email.date,
+                    ),
+                )
+
+            for dl in facts.deadlines_raw:
+                if budget.can_execute_action():
+                    budget.record_action()
+                    create_calendar_deadline(
+                        run_id=run_id,
+                        email_id=email.id,
+                        employer=facts.employer,
+                        deadline_text=dl,
+                    )
     elif verdict and verdict.verdict == "suspicious" and budget.can_execute_action():
         budget.record_action()
         act = execute_action(

@@ -16,13 +16,13 @@ Derived from `PLAYBOOK.md`. Status values: `todo` · `in progress` · `done` · 
 | R8 | Live SSE trace panel (`TracePanel`) and evidence cards (`EvidenceCard`) with WCAG 2.2 AA compliance | S0 (`TracePanel.tsx` ✓) + S3 (`GET /runs/{id}/events`) | `frontend/src/components/TracePanel.test.tsx`, `frontend/e2e/smoke.spec.ts` | 0:15–2:55 | done |
 | R12 | Append-only SQLite WAL audit trail (`audit` triggers + `GET /audit` + UI view) | S0 (`db.py` schema + triggers ✓) + S2/S3 (audit writer & UI) | `backend/tests/test_audit.py::test_audit_append_only` | 2:30–2:55 | done |
 | R13 | Instant kill switch (`POST /kill`, `KillButton`, lock `423`, CLI `make rearm`) | S0 (`killswitch.py` stub ✓) + S3 (full cancel + UI) | `backend/tests/test_killswitch_stub.py` | 2:30–2:55 | done |
-| R14 | Reproducible Docker Compose + offline `MODE=replay` quickstart (`stranger-test`) | S0 (`compose.yaml`, `Makefile`, `ci.yml` ✓) + MUST wrap | `backend/tests/test_health.py`, CI `stranger-test` | 2:55–3:00 | in progress (S0 compose done) |
+| R14 | Reproducible Docker Compose + offline `MODE=replay` quickstart (`stranger-test`) | S0 (`compose.yaml`, `Makefile`, `ci.yml` ✓) + MUST wrap | `backend/tests/test_health.py`, CI `stranger-test` | 2:55–3:00 | done |
 | R15 | Official employer verification via Keenable search + fetch (`unknown` on low confidence) | S1 (`services/keenable.py`) | `backend/tests/test_checks.py` (cassette + `@live`) | 0:40–1:20 | done |
 
 ## LAYER Requirements (in priority order after MUST)
 
 | Req ID | Requirement | Feature / Slice | Tests | Demo moment | Status |
 | --- | --- | --- | --- | --- | --- |
-| R9 | Rescue genuine verified offers buried in Spam -> Inbox + `FreshStart/Rescued` | L1 (`actions/gmail_actions.py`) | `backend/tests/test_spam_rescue.py` | 1:50–2:30 | todo |
-| R10 | Extract offer deadlines (`Asia/Kolkata`) into Google Calendar + Offers timeline view | L2 (`actions/calendar.py`, `offers/page.tsx`) | `backend/tests/test_deadlines.py` | 1:50–2:30 | todo |
-| R11 | Silence detection (`>= 30d`) creates one follow-up Gmail draft (`create_draft` only) | L3 (`actions/gmail_actions.py`) | `backend/tests/test_followup_draft.py` | 1:50–2:30 | todo |
+| R9 | Rescue genuine verified offers buried in Spam -> Inbox + `FreshStart/Rescued` | L1 (`actions/gmail_actions.py`) | `backend/tests/test_spam_rescue.py` | 1:50–2:30 | done |
+| R10 | Extract offer deadlines (`Asia/Kolkata`) into Google Calendar + Offers timeline view | L2 (`actions/calendar.py`, `offers/page.tsx`) | `backend/tests/test_deadlines.py` | 1:50–2:30 | done |
+| R11 | Silence detection (`>= 30d`) creates one follow-up Gmail draft (`create_draft` only) | L3 (`actions/gmail_actions.py`) | `backend/tests/test_followup_draft.py` | 1:50–2:30 | done |

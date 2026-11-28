@@ -73,6 +73,9 @@ class Settings(BaseSettings):
     followup_after_days: int = 30
     llm_cache_ttl: int = 300
 
+    google_client_secret_path: str = "~/.config/freshstart/client_secret.json"
+    google_token_path: str = "~/.config/freshstart/token.json"
+
     sqlite_path: str = "./data/freshstart.db"
     lock_file_path: str = "./data/.freshstart.lock"
     cors_origins: str = "http://localhost:3000"
