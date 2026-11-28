@@ -2,18 +2,26 @@
 
 from __future__ import annotations
 
+import asyncio
+import json
+import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Any
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
+from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.agents.graph import run_mailbox
 from app.config import MAX_REQUEST_BYTES, get_settings
 from app.db import get_conn, init_db
+from app.mailbox.fixture import FixtureMailbox
+from app.mailbox.gmail import GmailMailbox
+from app.services import killswitch, trace
 
 SECURITY_HEADERS: dict[str, str] = {
     "X-Content-Type-Options": "nosniff",
@@ -32,6 +40,18 @@ def ok(data: Any = None) -> dict[str, Any]:
 def fail(msg: str) -> dict[str, Any]:
     """Build an error response envelope."""
     return {"success": False, "data": None, "error": msg}
+
+
+class RunRequest(BaseModel):
+    mailbox: str = Field(default="fixture")
+    privacy_mode: bool = Field(default=False)
+
+
+class RearmRequest(BaseModel):
+    token: str = Field(min_length=1, max_length=256)
+
+
+_background_tasks: set[asyncio.Task[Any]] = set()
 
 
 @asynccontextmanager
@@ -95,6 +115,170 @@ def create_app() -> FastAPI:
                 "mode": settings.mode,
             }
         )
+
+    @application.post("/runs")
+    async def start_run(body: RunRequest | None = None) -> JSONResponse:
+        if killswitch.is_locked():
+            return JSONResponse(
+                status_code=423,
+                content=fail("kill switch lock active; re-arm required"),
+            )
+        req = body or RunRequest()
+        if req.mailbox not in ("fixture", "gmail"):
+            return JSONResponse(
+                status_code=422, content=fail("mailbox must be 'fixture' or 'gmail'")
+            )
+
+        run_id = f"run-{uuid.uuid4().hex[:8]}"
+        if req.mailbox == "gmail":
+            mailbox_prov = GmailMailbox()
+        else:
+            mailbox_prov = FixtureMailbox("./fixtures/mailbox")
+
+        task = asyncio.create_task(run_mailbox(run_id=run_id, mailbox=mailbox_prov))
+        _background_tasks.add(task)
+        task.add_done_callback(_background_tasks.discard)
+
+        return JSONResponse(
+            status_code=200,
+            content=ok(
+                {
+                    "run_id": run_id,
+                    "status": "running",
+                    "mailbox": req.mailbox,
+                    "mode": "privacy" if req.privacy_mode else settings.mode,
+                }
+            ),
+        )
+
+    @application.get("/runs/{run_id}")
+    def get_run(run_id: str) -> dict[str, Any]:
+        with get_conn() as conn:
+            run_row = conn.execute("SELECT * FROM runs WHERE id = ?", (run_id,)).fetchone()
+            if not run_row:
+                raise StarletteHTTPException(status_code=404, detail="run not found")
+
+            email_rows = conn.execute(
+                "SELECT e.*, v.verdict, v.policy_hit "
+                "FROM emails e "
+                "LEFT JOIN verdicts v ON e.id = v.email_id "
+                "WHERE e.run_id = ?",
+                (run_id,),
+            ).fetchall()
+
+        return ok(
+            {
+                "run": dict(run_row),
+                "emails": [dict(r) for r in email_rows],
+            }
+        )
+
+    @application.get("/runs/{run_id}/events")
+    async def run_events(run_id: str) -> StreamingResponse:
+        async def event_generator():
+            while True:
+                ev = await asyncio.to_thread(trace.next_event, run_id, 2.0)
+                if ev is None:
+                    yield ": keepalive\n\n"
+                    continue
+                if trace.is_done(ev):
+                    yield "event: done\ndata: {}\n\n"
+                    break
+                yield f"data: {json.dumps(ev, default=str)}\n\n"
+
+        return StreamingResponse(event_generator(), media_type="text/event-stream")
+
+    @application.post("/kill")
+    def kill_all() -> dict[str, Any]:
+        token = killswitch.request_stop()
+        return ok({"status": "stopped", "locked": True, "token": token})
+
+    @application.post("/kill/rearm")
+    def rearm_killswitch(req: RearmRequest) -> JSONResponse:
+        if not req.token or not req.token.strip():
+            return JSONResponse(status_code=422, content=fail("token cannot be empty"))
+        success = killswitch.rearm(req.token)
+        if not success:
+            return JSONResponse(status_code=422, content=fail("invalid re-arm token"))
+        return JSONResponse(status_code=200, content=ok({"status": "rearmed", "locked": False}))
+
+    @application.get("/audit")
+    def get_audit(
+        run_id: str | None = None,
+        cursor: int | None = None,
+        limit: int = Query(default=50, ge=1, le=200),
+    ) -> dict[str, Any]:
+        query = "SELECT * FROM audit WHERE 1=1"
+        params: list[Any] = []
+        if run_id:
+            query += " AND run_id = ?"
+            params.append(run_id)
+        if cursor is not None:
+            query += " AND id > ?"
+            params.append(cursor)
+        query += " ORDER BY id ASC LIMIT ?"
+        params.append(limit + 1)
+
+        with get_conn() as conn:
+            rows = conn.execute(query, params).fetchall()
+
+        items = [dict(r) for r in rows[:limit]]
+        for it in items:
+            try:
+                it["payload"] = json.loads(it["payload_json"])
+            except Exception:
+                it["payload"] = it["payload_json"]
+
+        next_cursor = items[-1]["id"] if len(rows) > limit else None
+        return ok({"rows": items, "next_cursor": next_cursor})
+
+    @application.get("/emails/{email_id}/evidence")
+    def get_email_evidence(email_id: str) -> dict[str, Any]:
+        with get_conn() as conn:
+            email_row = conn.execute("SELECT * FROM emails WHERE id = ?", (email_id,)).fetchone()
+            if not email_row:
+                raise StarletteHTTPException(status_code=404, detail="email not found")
+
+            ev_rows = conn.execute(
+                "SELECT * FROM evidence WHERE email_id = ? ORDER BY created_at ASC", (email_id,)
+            ).fetchall()
+            verdict_row = conn.execute(
+                "SELECT * FROM verdicts WHERE email_id = ?", (email_id,)
+            ).fetchone()
+
+        evs = []
+        for r in ev_rows:
+            d = dict(r)
+            try:
+                d["detail"] = json.loads(d["detail_json"])
+            except Exception:
+                d["detail"] = {}
+            evs.append(d)
+
+        verdict_data = None
+        if verdict_row:
+            verdict_data = dict(verdict_row)
+            try:
+                verdict_data["reasons"] = json.loads(verdict_data["reasons_json"])
+                verdict_data["cited_evidence_ids"] = json.loads(
+                    verdict_data["cited_evidence_ids_json"]
+                )
+            except Exception:
+                pass
+
+        return ok(
+            {
+                "email": dict(email_row),
+                "verdict": verdict_data,
+                "evidence": evs,
+            }
+        )
+
+    @application.get("/offers")
+    def get_offers() -> dict[str, Any]:
+        with get_conn() as conn:
+            offers = conn.execute("SELECT * FROM offers ORDER BY created_at DESC").fetchall()
+        return ok({"offers": [dict(r) for r in offers]})
 
     return application
 

@@ -66,6 +66,8 @@ class Evidence(BaseModel):
 class Verdict(BaseModel):
     """Final decision synthesizing evidence and deterministic policy."""
 
+    id: str | None = None
+    email_id: str | None = None
     verdict: Literal["verified", "suspicious", "scam"]
     reasons: list[str] = Field(default_factory=list)
     cited_evidence_ids: list[str] = Field(default_factory=list)
@@ -105,6 +107,9 @@ class Budget(BaseModel):
 
     def can_act(self) -> bool:
         return self.actions < self.max_actions
+
+    def can_execute_action(self) -> bool:
+        return self.can_act()
 
     def record_llm(self) -> None:
         self.llm_calls += 1

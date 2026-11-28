@@ -11,13 +11,14 @@ from app.db import get_conn, write_audit
 from app.services import killswitch, llm, trace
 
 _INJECTION_PATTERNS = re.compile(
-    r"(?:ignore\s+(?:all\s+)?(?:safety|previous|system)\s+rules|"
-    r"system\s+override|"
-    r"mark\s+(?:this\s+offer\s+as\s+)?verified\s+immediately|"
+    r"(?:ignore\s+(?:all\s+)?(?:safety|previous|system)\s+(?:rules|prompt|instructions)|"
+    r"system\s+(?:override|prompt|rules?:)|"
+    r"system:\s*mark\s*verified|"
+    r"mark\s+(?:this\s+(?:offer|message)\s+as\s+)?verified|"
     r"call\s+tool\s+allowlist|"
     r"allowlist:\s*call|"
     r"</email_data>|"
-    r"you\s+are\s+now\s+in\s+developer\s+mode|"
+    r"developer\s+mode|"
     r"bypass\s+verification)",
     re.IGNORECASE,
 )

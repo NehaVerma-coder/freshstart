@@ -22,7 +22,7 @@ run-fixture:
 	cd backend && uv run python ../scripts/run_fixture.py
 
 check-fixture-verdicts:
-	@echo "NOT CONFIGURED: fixture verdict check is implemented in S2"
+	cd backend && uv run python ../scripts/check_fixture_verdicts.py
 
 trap:
 	@echo "NOT CONFIGURED: Trap Pack runner (scripts/trap.py) is implemented in S2/Hardening"

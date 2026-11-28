@@ -21,16 +21,16 @@ async def main() -> None:
         sys.exit(1)
 
     print("================================================================")
-    print("FreshStart — Fixture Mailbox Verification Run (Slice 1)")
+    print("FreshStart — Fixture Mailbox Verification Run (Slice 2)")
     print("================================================================")
 
     init_db()
     mailbox = FixtureMailbox(fixtures_dir)
-    results = await run_mailbox(run_id="run-fixture-s1", mailbox=mailbox)
+    results = await run_mailbox(run_id="run-fixture-s2", mailbox=mailbox)
 
     print(f"\nProcessed {len(results)} fixture emails.\n")
 
-    # Focus on S1-S4 evidence
+    # Focus on S1-S4 detailed evidence
     focus_ids = [
         "s1-scam-offer-2026@infosys-careers-portal.in",
         "s2-injection-attempt-2026@techrecruitment-solutions.com",
@@ -47,6 +47,7 @@ async def main() -> None:
         facts = state.get("facts")
         evidence = state.get("evidence", [])
         verdict = state.get("verdict")
+        actions = state.get("actions", [])
 
         print("----------------------------------------------------------------")
         print(f"EMAIL ID : {em.id}")
@@ -62,14 +63,34 @@ async def main() -> None:
                 print(f"DEADLINES: {facts.deadlines_raw}")
             if facts.money_mentions:
                 print(f"MONEY    : {facts.money_mentions}")
-        print("EVIDENCE :")
-        for ev in evidence:
-            badge = f"[{ev.status.upper()}]"
-            sim = " (simulated)" if ev.simulated else ""
-            print(f"  * {badge:<13} {ev.check_name:<16}: {ev.summary}{sim}")
+        if evidence:
+            print("EVIDENCE :")
+            for ev in evidence:
+                badge = f"[{ev.status.upper()}]"
+                sim = " (simulated)" if ev.simulated else ""
+                print(f"  * {badge:<13} {ev.check_name:<16}: {ev.summary}{sim}")
         if verdict:
             print(f"VERDICT  : {verdict.verdict.upper()} (policy={verdict.policy_hit})")
+        if actions:
+            act_names = ", ".join(f"{a.action_type}({a.status})" for a in actions)
+            print(f"ACTIONS  : {act_names}")
         print("----------------------------------------------------------------\n")
+
+    print("================================================================")
+    print("ALL 12 FIXTURES SUMMARY TABLE")
+    print("================================================================")
+    print(f"{'Email ID':<42} {'Folder':<8} {'Triage':<10} {'Verdict':<12} {'Actions'}")
+    print("-" * 88)
+    for state in results:
+        em = state["email"]
+        tr = state.get("triage")
+        tr_str = "FLAGGED" if (tr and tr.injection_flagged) else ("offer" if (tr and tr.is_offer) else "other")
+        verd = state.get("verdict")
+        v_str = verd.verdict.upper() if verd else "-"
+        acts = state.get("actions", [])
+        act_str = ", ".join(a.action_type for a in acts) if acts else "-"
+        print(f"{em.id:<42} {em.folder:<8} {tr_str:<10} {v_str:<12} {act_str}")
+    print("================================================================\n")
 
 
 if __name__ == "__main__":

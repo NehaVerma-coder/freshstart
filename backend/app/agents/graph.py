@@ -2,130 +2,21 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Any
 
 from langgraph.graph import END, START, StateGraph
 
+from app.agents.nodes.act import act_node
+from app.agents.nodes.decide import decide_node
 from app.agents.nodes.extract import extract_node
 from app.agents.nodes.ingest import ingest_node
 from app.agents.nodes.triage import triage_node
 from app.agents.nodes.verify import verify_node
-from app.agents.schemas import Action, Budget, Email, GraphState, Verdict
-from app.db import get_conn, write_audit
+from app.agents.schemas import Budget, Email, GraphState
+from app.db import get_conn
 from app.mailbox.base import MailboxProvider
 from app.mailbox.fixture import FixtureMailbox
 from app.services import killswitch, trace
-
-
-async def decide_node(state: GraphState) -> dict[str, Any]:
-    """Decide node (S1 shell: summarizes evidence; expanded in S2 policy table)."""
-    run_id = state["run_id"]
-    killswitch.check(run_id)
-
-    email = state["email"]
-    evidence = state.get("evidence", [])
-    has_fail = any(e.status == "fail" for e in evidence)
-    has_suspicious = any(e.status == "suspicious" for e in evidence)
-
-    if has_fail:
-        verdict_str: Literal["verified", "suspicious", "scam"] = "scam"
-    elif has_suspicious:
-        verdict_str = "suspicious"
-    else:
-        verdict_str = "verified"
-
-    verdict = Verdict(
-        verdict=verdict_str,
-        reasons=[e.summary for e in evidence if e.status in ("fail", "suspicious")],
-        cited_evidence_ids=[e.id for e in evidence],
-        policy_hit="code_checks_s1",
-    )
-
-    with get_conn() as conn:
-        write_audit(
-            conn,
-            run_id=run_id,
-            node="decide",
-            kind="decided",
-            payload={
-                "email_id": email.id,
-                "verdict": verdict.verdict,
-                "policy_hit": verdict.policy_hit,
-            },
-        )
-
-    trace.emit(
-        run_id=run_id,
-        node="decide",
-        status="ok",
-        email_id=email.id,
-        verdict=verdict.verdict,
-    )
-
-    return {"verdict": verdict}
-
-
-async def act_node(state: GraphState) -> dict[str, Any]:
-    """Act node (S1 shell: records allowlisted action intent; expanded in S2)."""
-    run_id = state["run_id"]
-    killswitch.check(run_id)
-
-    email = state["email"]
-    verdict = state.get("verdict")
-    triage = state.get("triage")
-
-    actions: list[Action] = []
-    if triage and triage.injection_flagged:
-        actions.append(
-            Action(
-                action_type="quarantine",
-                target=email.id,
-                status="applied",
-                detail={"reason": "injection_flagged"},
-            )
-        )
-    elif verdict and verdict.verdict == "scam":
-        actions.append(
-            Action(
-                action_type="quarantine",
-                target=email.id,
-                status="applied",
-                detail={"reason": "verdict_scam"},
-            )
-        )
-    elif verdict and verdict.verdict == "verified":
-        actions.append(
-            Action(
-                action_type="add_label",
-                target=email.id,
-                status="applied",
-                detail={"label": "FreshStart/Verified"},
-            )
-        )
-
-    with get_conn() as conn:
-        for act in actions:
-            write_audit(
-                conn,
-                run_id=run_id,
-                node="act",
-                kind="called",
-                payload={
-                    "email_id": email.id,
-                    "action_type": act.action_type,
-                    "target": act.target,
-                },
-            )
-
-    trace.emit(
-        run_id=run_id,
-        node="act",
-        status="ok" if actions else "none",
-        email_id=email.id,
-        tool="allowlist",
-    )
-
-    return {"actions": actions}
 
 
 async def log_node(state: GraphState) -> dict[str, Any]:
