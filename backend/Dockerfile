@@ -9,8 +9,12 @@ RUN uv sync --no-dev --no-install-project
 
 COPY app ./app
 
-RUN mkdir -p /app/data
+# Run as an unprivileged user; only the data dir (SQLite + lock file) is writable.
+RUN useradd --system --uid 10001 --no-create-home freshstart \
+    && mkdir -p /app/data && chown freshstart /app/data
+
+USER freshstart
 
 EXPOSE 8787
 
-CMD ["uv", "run", "--no-sync", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8787"]
+CMD ["/app/.venv/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8787"]
