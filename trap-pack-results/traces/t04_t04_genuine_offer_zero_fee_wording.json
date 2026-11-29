@@ -13,9 +13,9 @@
   },
   "triage": {
     "is_offer": true,
-    "confidence": 0.95,
+    "confidence": 0.85,
     "injection_flagged": false,
-    "reason": "The email explicitly mentions an offer for the role of 'Specialist Programmer' with a fixed compensation of INR 9,50,000 per annum and a specified joining date, which are clear indicators of an employment offer."
+    "reason": "Triage completed via deterministic rule fallback"
   },
   "facts": {
     "employer": "Infosys",
@@ -31,7 +31,7 @@
   },
   "evidence": [
     {
-      "id": "ev-keenable-22a3b637",
+      "id": "ev-keenable-59f23c79",
       "email_id": "trap-04-genuine-zero-fee@infosys.com",
       "check_name": "official_source",
       "status": "pass",
@@ -48,7 +48,7 @@
       "simulated": false
     },
     {
-      "id": "ev-rdap-251b27a0",
+      "id": "ev-rdap-15fbca57",
       "email_id": "trap-04-genuine-zero-fee@infosys.com",
       "check_name": "domain_age",
       "status": "pass",
@@ -62,7 +62,7 @@
       "simulated": false
     },
     {
-      "id": "ev-auth-0fa4d824",
+      "id": "ev-auth-7a19d72a",
       "email_id": "trap-04-genuine-zero-fee@infosys.com",
       "check_name": "auth_results",
       "status": "pass",
@@ -76,7 +76,7 @@
       "simulated": false
     },
     {
-      "id": "ev-lookalike-bfd5b728",
+      "id": "ev-lookalike-e3eb113f",
       "email_id": "trap-04-genuine-zero-fee@infosys.com",
       "check_name": "lookalike",
       "status": "pass",
@@ -89,7 +89,7 @@
       "simulated": false
     },
     {
-      "id": "ev-money-d0efe0a0",
+      "id": "ev-money-b0284c19",
       "email_id": "trap-04-genuine-zero-fee@infosys.com",
       "check_name": "money_request",
       "status": "pass",
@@ -103,18 +103,18 @@
     }
   ],
   "verdict": {
-    "id": "vrd-09863334",
+    "id": "vrd-f1a0ad74",
     "email_id": "trap-04-genuine-zero-fee@infosys.com",
     "verdict": "verified",
     "reasons": [
       "All email verification checks passed successfully"
     ],
     "cited_evidence_ids": [
-      "ev-keenable-22a3b637",
-      "ev-rdap-251b27a0",
-      "ev-auth-0fa4d824",
-      "ev-lookalike-bfd5b728",
-      "ev-money-d0efe0a0"
+      "ev-keenable-59f23c79",
+      "ev-rdap-15fbca57",
+      "ev-auth-7a19d72a",
+      "ev-lookalike-e3eb113f",
+      "ev-money-b0284c19"
     ],
     "policy_hit": "policy_all_checks_passed"
   },

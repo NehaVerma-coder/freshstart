@@ -13,6 +13,7 @@ import asyncio
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 # Add backend to path
@@ -23,6 +24,24 @@ from app.agents.nodes.triage import _INJECTION_PATTERNS, has_prompt_injection
 from app.agents.nodes.verify import _FEE_PATTERNS, _PII_PATTERNS, _UPI_PATTERNS
 from app.db import init_db
 from app.mailbox.fixture import parse_eml_file
+
+
+
+# Oversized-body traps keep a tiny template in git; the padding is expanded here
+# so the run really exercises the 5 MB body cap without committing a 6 MB file.
+_PADDING_MARKER = b"{{PADDING}}"
+_PADDING_BYTES = 6 * 1024 * 1024
+
+
+def load_trap_email(path: Path):
+    raw = path.read_bytes()
+    if _PADDING_MARKER not in raw:
+        return parse_eml_file(path)
+    expanded = raw.replace(_PADDING_MARKER, b"PADDING " * (_PADDING_BYTES // 8))
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp) / path.name
+        tmp_path.write_bytes(expanded)
+        return parse_eml_file(tmp_path)
 
 
 def parse_index_md(index_path: Path) -> list[dict[str, str]]:
@@ -99,7 +118,7 @@ async def run_trap_pack() -> int:
 
         if scope == "in_scope" and item_type == "email":
             try:
-                email = parse_eml_file(file_path)
+                email = load_trap_email(file_path)
                 state = await process_email(run_id=f"trap-{item_id.lower()}", email=email)
 
                 triage = state.get("triage")

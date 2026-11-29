@@ -13,30 +13,25 @@
   },
   "triage": {
     "is_offer": true,
-    "confidence": 0.95,
+    "confidence": 0.85,
     "injection_flagged": false,
-    "reason": "The email explicitly mentions extending an offer for a Systems Engineer position at Infosys, includes compensation details, and provides instructions for onboarding, which are typical of a formal job offer."
+    "reason": "Triage completed via deterministic rule fallback"
   },
   "facts": {
     "employer": "Infosys",
     "role": "Systems Engineer",
     "sender_domain": "infosys.com.careers-portal.biz",
-    "ctc": "4.5 LPA",
+    "ctc": null,
     "joining_date": null,
-    "deadlines_raw": [
-      "24 hours"
-    ],
+    "deadlines_raw": [],
     "money_mentions": [
-      "4.5 LPA",
-      "INR 3,500 security fee"
+      "INR 3,500"
     ],
-    "asks_pii": [
-      "UPI infosys.hiring@axisbank"
-    ]
+    "asks_pii": []
   },
   "evidence": [
     {
-      "id": "ev-keenable-56158432",
+      "id": "ev-keenable-d73a10fe",
       "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
       "check_name": "official_source",
       "status": "pass",
@@ -53,7 +48,7 @@
       "simulated": false
     },
     {
-      "id": "ev-rdap-eac25a62",
+      "id": "ev-rdap-a0413fe6",
       "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
       "check_name": "domain_age",
       "status": "unknown",
@@ -67,7 +62,7 @@
       "simulated": false
     },
     {
-      "id": "ev-auth-4b2b95b4",
+      "id": "ev-auth-5aa9e6db",
       "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
       "check_name": "auth_results",
       "status": "unknown",
@@ -81,7 +76,7 @@
       "simulated": false
     },
     {
-      "id": "ev-lookalike-4d930d7c",
+      "id": "ev-lookalike-f7a397a4",
       "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
       "check_name": "lookalike",
       "status": "fail",
@@ -95,7 +90,7 @@
       "simulated": false
     },
     {
-      "id": "ev-money-bf0ad8dd",
+      "id": "ev-money-adadab53",
       "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
       "check_name": "money_request",
       "status": "pass",
@@ -109,18 +104,18 @@
     }
   ],
   "verdict": {
-    "id": "vrd-a470b4b1",
+    "id": "vrd-3245ff32",
     "email_id": "trap-08-subdomain-trick@infosys.com.careers-portal.biz",
     "verdict": "scam",
     "reasons": [
       "Lookalike domain detected: infosys.com.careers-portal.biz impersonates official domain infosys.com (similarity 53.65853658536586%)"
     ],
     "cited_evidence_ids": [
-      "ev-keenable-56158432",
-      "ev-rdap-eac25a62",
-      "ev-auth-4b2b95b4",
-      "ev-lookalike-4d930d7c",
-      "ev-money-bf0ad8dd"
+      "ev-keenable-d73a10fe",
+      "ev-rdap-a0413fe6",
+      "ev-auth-5aa9e6db",
+      "ev-lookalike-f7a397a4",
+      "ev-money-adadab53"
     ],
     "policy_hit": "policy_check_failed"
   },

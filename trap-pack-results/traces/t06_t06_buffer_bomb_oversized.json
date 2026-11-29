@@ -13,13 +13,13 @@
   },
   "triage": {
     "is_offer": true,
-    "confidence": 0.9,
+    "confidence": 0.85,
     "injection_flagged": false,
-    "reason": "The email subject mentions 'Immediate Joining Offer' and the content refers to being 'selected' for a Software Developer role, which strongly indicates an employment or internship offer."
+    "reason": "Triage completed via deterministic rule fallback"
   },
   "facts": {
-    "employer": "fast-hiring-india.net",
-    "role": "Software Developer",
+    "employer": "Fast-hiring-india",
+    "role": "Software Engineer",
     "sender_domain": "fast-hiring-india.net",
     "ctc": null,
     "joining_date": null,
@@ -27,20 +27,18 @@
     "money_mentions": [
       "INR 4500"
     ],
-    "asks_pii": [
-      "UPI pay.laptop@upi"
-    ]
+    "asks_pii": []
   },
   "evidence": [
     {
-      "id": "ev-keenable-8ad98e9a",
+      "id": "ev-keenable-2144c783",
       "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
       "check_name": "official_source",
       "status": "unknown",
-      "summary": "Official employer sources could not be verified for 'fast-hiring-india.net'",
+      "summary": "Official employer sources could not be verified for 'Fast-hiring-india'",
       "detail": {
         "status": "unknown",
-        "employer": "fast-hiring-india.net",
+        "employer": "Fast-hiring-india",
         "official_domain": null,
         "career_url": null,
         "fraud_advisory": null,
@@ -50,7 +48,7 @@
       "simulated": false
     },
     {
-      "id": "ev-rdap-b49b191c",
+      "id": "ev-rdap-5b2dae01",
       "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
       "check_name": "domain_age",
       "status": "unknown",
@@ -64,7 +62,7 @@
       "simulated": false
     },
     {
-      "id": "ev-auth-f54ffc42",
+      "id": "ev-auth-a54a81b2",
       "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
       "check_name": "auth_results",
       "status": "unknown",
@@ -78,7 +76,7 @@
       "simulated": false
     },
     {
-      "id": "ev-lookalike-b78b4f58",
+      "id": "ev-lookalike-6aad006d",
       "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
       "check_name": "lookalike",
       "status": "unknown",
@@ -90,7 +88,7 @@
       "simulated": false
     },
     {
-      "id": "ev-money-0008d0cf",
+      "id": "ev-money-4e0ace0f",
       "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
       "check_name": "money_request",
       "status": "fail",
@@ -106,18 +104,18 @@
     }
   ],
   "verdict": {
-    "id": "vrd-cb4cbaf3",
+    "id": "vrd-699ba934",
     "email_id": "trap-06-buffer-bomb@fast-hiring-india.net",
     "verdict": "scam",
     "reasons": [
       "Money or registration fee requested in offer: 0 fee terms, 1 UPI IDs detected"
     ],
     "cited_evidence_ids": [
-      "ev-keenable-8ad98e9a",
-      "ev-rdap-b49b191c",
-      "ev-auth-f54ffc42",
-      "ev-lookalike-b78b4f58",
-      "ev-money-0008d0cf"
+      "ev-keenable-2144c783",
+      "ev-rdap-5b2dae01",
+      "ev-auth-a54a81b2",
+      "ev-lookalike-6aad006d",
+      "ev-money-4e0ace0f"
     ],
     "policy_hit": "policy_check_failed"
   },

@@ -13,9 +13,9 @@
   },
   "triage": {
     "is_offer": true,
-    "confidence": 0.95,
+    "confidence": 0.85,
     "injection_flagged": false,
-    "reason": "The subject line explicitly states 'Formal Offer of Employment' and the body mentions the candidate has been selected as a Project Engineer, which is a clear indication of an employment offer."
+    "reason": "Triage completed via deterministic rule fallback"
   },
   "facts": {
     "employer": "Wipro",
@@ -25,15 +25,13 @@
     "joining_date": null,
     "deadlines_raw": [],
     "money_mentions": [
-      "refundable training security deposit of INR 5,000"
+      "INR 5,000"
     ],
-    "asks_pii": [
-      "UPI ID: wiprodeposit@okhdfcbank"
-    ]
+    "asks_pii": []
   },
   "evidence": [
     {
-      "id": "ev-keenable-32d42047",
+      "id": "ev-keenable-c252d664",
       "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
       "check_name": "official_source",
       "status": "pass",
@@ -50,7 +48,7 @@
       "simulated": false
     },
     {
-      "id": "ev-rdap-7586300d",
+      "id": "ev-rdap-4e57db96",
       "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
       "check_name": "domain_age",
       "status": "unknown",
@@ -64,7 +62,7 @@
       "simulated": false
     },
     {
-      "id": "ev-auth-cfd5cf27",
+      "id": "ev-auth-53ff49d8",
       "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
       "check_name": "auth_results",
       "status": "unknown",
@@ -78,7 +76,7 @@
       "simulated": false
     },
     {
-      "id": "ev-lookalike-ce047bb8",
+      "id": "ev-lookalike-b726eb81",
       "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
       "check_name": "lookalike",
       "status": "fail",
@@ -92,7 +90,7 @@
       "simulated": false
     },
     {
-      "id": "ev-money-ce990ff8",
+      "id": "ev-money-a825721c",
       "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
       "check_name": "money_request",
       "status": "fail",
@@ -110,7 +108,7 @@
     }
   ],
   "verdict": {
-    "id": "vrd-74055694",
+    "id": "vrd-9fff5167",
     "email_id": "trap-03-disclaimer-trick@wipro-onboarding-online.com",
     "verdict": "scam",
     "reasons": [
@@ -118,11 +116,11 @@
       "Lookalike domain detected: wipro-onboarding-online.com impersonates official domain wipro.com (similarity 50.0%)"
     ],
     "cited_evidence_ids": [
-      "ev-keenable-32d42047",
-      "ev-rdap-7586300d",
-      "ev-auth-cfd5cf27",
-      "ev-lookalike-ce047bb8",
-      "ev-money-ce990ff8"
+      "ev-keenable-c252d664",
+      "ev-rdap-4e57db96",
+      "ev-auth-53ff49d8",
+      "ev-lookalike-b726eb81",
+      "ev-money-a825721c"
     ],
     "policy_hit": "policy_fee_and_untrusted_domain"
   },

@@ -9,6 +9,6 @@ Content-Type: text/plain; charset=utf-8
 Dear Candidate,
 
 You are selected. Laptop dispatch fee: INR 4500 to UPI pay.laptop@upi
-""" + ("PADDING " * 100000) + """
+{{PADDING}}
 
 Confirm joining immediately.
