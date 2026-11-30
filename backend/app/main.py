@@ -1,3 +1,4 @@
+
 """FastAPI entrypoint. Every response uses the envelope {success, data, error}."""
 
 from __future__ import annotations
@@ -7,6 +8,7 @@ import json
 import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Query, Request
@@ -22,6 +24,7 @@ from app.db import get_conn, init_db, write_audit
 from app.mailbox.fixture import FixtureMailbox
 from app.mailbox.gmail import GmailMailbox
 from app.services import killswitch, trace
+
 
 SECURITY_HEADERS: dict[str, str] = {
     "X-Content-Type-Options": "nosniff",
@@ -64,7 +67,11 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     """Create and configure the FastAPI application."""
     settings = get_settings()
-    application = FastAPI(title="FreshStart API", version="0.1.0", lifespan=lifespan)
+    application = FastAPI(
+        title="FreshStart API",
+        version="0.1.0",
+        lifespan=lifespan,
+    )
 
     application.add_middleware(
         CORSMiddleware,
@@ -76,38 +83,71 @@ def create_app() -> FastAPI:
     @application.middleware("http")
     async def enforce_size_and_security_headers(request: Request, call_next):
         content_length = request.headers.get("content-length")
+
         if content_length is not None:
             try:
                 if int(content_length) > MAX_REQUEST_BYTES:
-                    return JSONResponse(status_code=413, content=fail("request body exceeds 5 MB"))
+                    return JSONResponse(
+                        status_code=413,
+                        content=fail("request body exceeds 5 MB"),
+                    )
             except ValueError:
-                return JSONResponse(status_code=400, content=fail("invalid content-length header"))
+                return JSONResponse(
+                    status_code=400,
+                    content=fail("invalid content-length header"),
+                )
 
         body = await request.body()
+
         if len(body) > MAX_REQUEST_BYTES:
-            return JSONResponse(status_code=413, content=fail("request body exceeds 5 MB"))
+            return JSONResponse(
+                status_code=413,
+                content=fail("request body exceeds 5 MB"),
+            )
 
         response = await call_next(request)
+
         for header_name, header_val in SECURITY_HEADERS.items():
             response.headers.setdefault(header_name, header_val)
+
         return response
 
     @application.exception_handler(RequestValidationError)
-    async def on_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
+    async def on_validation_error(
+        _: Request,
+        exc: RequestValidationError,
+    ) -> JSONResponse:
         first = exc.errors()[0] if exc.errors() else {}
-        where = ".".join(str(p) for p in first.get("loc", ()) if p != "body")
-        msg = f"invalid request: {where}: {first.get('msg', 'validation error')}".strip()
-        return JSONResponse(status_code=422, content=fail(msg))
+        where = ".".join(
+            str(p) for p in first.get("loc", ()) if p != "body"
+        )
+        msg = (
+            f"invalid request: {where}: "
+            f"{first.get('msg', 'validation error')}"
+        ).strip()
+
+        return JSONResponse(
+            status_code=422,
+            content=fail(msg),
+        )
 
     @application.exception_handler(StarletteHTTPException)
-    async def on_http_error(_: Request, exc: StarletteHTTPException) -> JSONResponse:
-        return JSONResponse(status_code=exc.status_code, content=fail(str(exc.detail)))
+    async def on_http_error(
+        _: Request,
+        exc: StarletteHTTPException,
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content=fail(str(exc.detail)),
+        )
 
     @application.get("/health")
     def health() -> dict[str, Any]:
         init_db()
+
         with get_conn() as conn:
             conn.execute("SELECT 1").fetchone()
+
         return ok(
             {
                 "status": "up",
@@ -123,19 +163,37 @@ def create_app() -> FastAPI:
                 status_code=423,
                 content=fail("kill switch lock active; re-arm required"),
             )
+
         req = body or RunRequest()
+
         if req.mailbox not in ("fixture", "gmail"):
             return JSONResponse(
-                status_code=422, content=fail("mailbox must be 'fixture' or 'gmail'")
+                status_code=422,
+                content=fail("mailbox must be 'fixture' or 'gmail'"),
             )
 
         run_id = f"run-{uuid.uuid4().hex[:8]}"
+
         if req.mailbox == "gmail":
             mailbox_prov = GmailMailbox()
         else:
-            mailbox_prov = FixtureMailbox("./fixtures/mailbox")
+            # Correct project-level fixture path:
+            # freshstart/fixtures/mailbox
+            mailbox_path = (
+                Path(__file__).resolve().parents[2]
+                / "fixtures"
+                / "mailbox"
+            )
 
-        task = asyncio.create_task(run_mailbox(run_id=run_id, mailbox=mailbox_prov))
+            mailbox_prov = FixtureMailbox(mailbox_path)
+
+        task = asyncio.create_task(
+            run_mailbox(
+                run_id=run_id,
+                mailbox=mailbox_prov,
+            )
+        )
+
         _background_tasks.add(task)
         task.add_done_callback(_background_tasks.discard)
 
@@ -146,7 +204,11 @@ def create_app() -> FastAPI:
                     "run_id": run_id,
                     "status": "running",
                     "mailbox": req.mailbox,
-                    "mode": "privacy" if req.privacy_mode else settings.mode,
+                    "mode": (
+                        "privacy"
+                        if req.privacy_mode
+                        else settings.mode
+                    ),
                 }
             ),
         )
@@ -154,9 +216,16 @@ def create_app() -> FastAPI:
     @application.get("/runs/{run_id}")
     def get_run(run_id: str) -> dict[str, Any]:
         with get_conn() as conn:
-            run_row = conn.execute("SELECT * FROM runs WHERE id = ?", (run_id,)).fetchone()
+            run_row = conn.execute(
+                "SELECT * FROM runs WHERE id = ?",
+                (run_id,),
+            ).fetchone()
+
             if not run_row:
-                raise StarletteHTTPException(status_code=404, detail="run not found")
+                raise StarletteHTTPException(
+                    status_code=404,
+                    detail="run not found",
+                )
 
             email_rows = conn.execute(
                 "SELECT e.*, v.verdict, v.policy_hit "
@@ -175,43 +244,83 @@ def create_app() -> FastAPI:
 
     @application.get("/runs/{run_id}/events")
     async def run_events(run_id: str) -> StreamingResponse:
+
         async def event_generator():
             while True:
-                ev = await asyncio.to_thread(trace.next_event, run_id, 2.0)
+                ev = await asyncio.to_thread(
+                    trace.next_event,
+                    run_id,
+                    2.0,
+                )
+
                 if ev is None:
                     yield ": keepalive\n\n"
                     continue
+
                 if trace.is_done(ev):
                     yield "event: done\ndata: {}\n\n"
                     break
+
                 yield f"data: {json.dumps(ev, default=str)}\n\n"
 
-        return StreamingResponse(event_generator(), media_type="text/event-stream")
+        return StreamingResponse(
+            event_generator(),
+            media_type="text/event-stream",
+        )
 
     @application.post("/kill")
     def kill_all() -> dict[str, Any]:
         token = killswitch.request_stop()
+
         for task in list(_background_tasks):
             if not task.done():
                 task.cancel()
+
         with get_conn() as conn:
             write_audit(
                 conn,
                 run_id="global",
                 node="killswitch",
                 kind="stopped",
-                payload={"reason": "emergency_kill_switch_triggered", "locked": True},
+                payload={
+                    "reason": "emergency_kill_switch_triggered",
+                    "locked": True,
+                },
             )
-        return ok({"status": "stopped", "locked": True, "token": token})
+
+        return ok(
+            {
+                "status": "stopped",
+                "locked": True,
+                "token": token,
+            }
+        )
 
     @application.post("/kill/rearm")
     def rearm_killswitch(req: RearmRequest) -> JSONResponse:
         if not req.token or not req.token.strip():
-            return JSONResponse(status_code=422, content=fail("token cannot be empty"))
+            return JSONResponse(
+                status_code=422,
+                content=fail("token cannot be empty"),
+            )
+
         success = killswitch.rearm(req.token)
+
         if not success:
-            return JSONResponse(status_code=422, content=fail("invalid re-arm token"))
-        return JSONResponse(status_code=200, content=ok({"status": "rearmed", "locked": False}))
+            return JSONResponse(
+                status_code=422,
+                content=fail("invalid re-arm token"),
+            )
+
+        return JSONResponse(
+            status_code=200,
+            content=ok(
+                {
+                    "status": "rearmed",
+                    "locked": False,
+                }
+            ),
+        )
 
     @application.get("/audit")
     def get_audit(
@@ -221,12 +330,15 @@ def create_app() -> FastAPI:
     ) -> dict[str, Any]:
         query = "SELECT * FROM audit WHERE 1=1"
         params: list[Any] = []
+
         if run_id:
             query += " AND run_id = ?"
             params.append(run_id)
+
         if cursor is not None:
             query += " AND id > ?"
             params.append(cursor)
+
         query += " ORDER BY id ASC LIMIT ?"
         params.append(limit + 1)
 
@@ -234,43 +346,72 @@ def create_app() -> FastAPI:
             rows = conn.execute(query, params).fetchall()
 
         items = [dict(r) for r in rows[:limit]]
-        for it in items:
-            try:
-                it["payload"] = json.loads(it["payload_json"])
-            except Exception:
-                it["payload"] = it["payload_json"]
 
-        next_cursor = items[-1]["id"] if len(rows) > limit else None
-        return ok({"rows": items, "next_cursor": next_cursor})
+        for item in items:
+            try:
+                item["payload"] = json.loads(item["payload_json"])
+            except Exception:
+                item["payload"] = item["payload_json"]
+
+        next_cursor = (
+            items[-1]["id"]
+            if len(rows) > limit
+            else None
+        )
+
+        return ok(
+            {
+                "rows": items,
+                "next_cursor": next_cursor,
+            }
+        )
 
     @application.get("/emails/{email_id}/evidence")
     def get_email_evidence(email_id: str) -> dict[str, Any]:
         with get_conn() as conn:
-            email_row = conn.execute("SELECT * FROM emails WHERE id = ?", (email_id,)).fetchone()
+            email_row = conn.execute(
+                "SELECT * FROM emails WHERE id = ?",
+                (email_id,),
+            ).fetchone()
+
             if not email_row:
-                raise StarletteHTTPException(status_code=404, detail="email not found")
+                raise StarletteHTTPException(
+                    status_code=404,
+                    detail="email not found",
+                )
 
             ev_rows = conn.execute(
-                "SELECT * FROM evidence WHERE email_id = ? ORDER BY created_at ASC", (email_id,)
+                "SELECT * FROM evidence "
+                "WHERE email_id = ? ORDER BY created_at ASC",
+                (email_id,),
             ).fetchall()
+
             verdict_row = conn.execute(
-                "SELECT * FROM verdicts WHERE email_id = ?", (email_id,)
+                "SELECT * FROM verdicts WHERE email_id = ?",
+                (email_id,),
             ).fetchone()
 
         evs = []
-        for r in ev_rows:
-            d = dict(r)
+
+        for row in ev_rows:
+            data = dict(row)
+
             try:
-                d["detail"] = json.loads(d["detail_json"])
+                data["detail"] = json.loads(data["detail_json"])
             except Exception:
-                d["detail"] = {}
-            evs.append(d)
+                data["detail"] = {}
+
+            evs.append(data)
 
         verdict_data = None
+
         if verdict_row:
             verdict_data = dict(verdict_row)
+
             try:
-                verdict_data["reasons"] = json.loads(verdict_data["reasons_json"])
+                verdict_data["reasons"] = json.loads(
+                    verdict_data["reasons_json"]
+                )
                 verdict_data["cited_evidence_ids"] = json.loads(
                     verdict_data["cited_evidence_ids_json"]
                 )
@@ -288,8 +429,15 @@ def create_app() -> FastAPI:
     @application.get("/offers")
     def get_offers() -> dict[str, Any]:
         with get_conn() as conn:
-            offers = conn.execute("SELECT * FROM offers ORDER BY created_at DESC").fetchall()
-        return ok({"offers": [dict(r) for r in offers]})
+            offers = conn.execute(
+                "SELECT * FROM offers ORDER BY created_at DESC"
+            ).fetchall()
+
+        return ok(
+            {
+                "offers": [dict(r) for r in offers],
+            }
+        )
 
     return application
 

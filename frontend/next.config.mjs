@@ -1,11 +1,14 @@
+
 /** @type {import('next').NextConfig} */
 const isDev = process.env.NODE_ENV !== "production";
 
 function apiOrigin() {
   try {
-    return new URL(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8787").origin;
+    return new URL(
+      process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000"
+    ).origin;
   } catch {
-    return "http://localhost:8787";
+    return "http://127.0.0.1:8000";
   }
 }
 
@@ -27,11 +30,18 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=()",
+  },
 ];
 
 const nextConfig = {
   poweredByHeader: false,
+
+  // Allow the development host reported by Next.js.
+  allowedDevOrigins: ["10.88.103.139"],
+
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
