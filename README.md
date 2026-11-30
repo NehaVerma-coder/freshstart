@@ -114,7 +114,7 @@ flowchart TD
    - Upfront fee + domain < 30 days / lookalike $\rightarrow$ `scam`.
    - Prompt injection detected $\rightarrow$ `quarantine`.
    - Employer unknown in Keenable $\rightarrow$ capped at `suspicious`, never `verified`.
-4. **Emergency Kill Switch:** Single-click UI button, `POST /kill`, and lock file halts execution in **1.87 seconds**; re-arming requires a one-time CLI token (`make rearm`).
+4. **Emergency Kill Switch:** Single-click UI button, `POST /kill`, and lock file halts a running pipeline in **~30–35 ms** (3 measured trials, see [SAFETY.md](SAFETY.md#2-emergency-kill-switch)); re-arming requires a one-time CLI token (`make rearm`).
 5. **Append-Only SQLite WAL Audit Log:** SQLite database triggers `audit_no_update` and `audit_no_delete` reject any tampering attempt.
 6. **Automatic PII Masking:** Aadhaar, PAN, phone numbers, and UPI IDs are scrubbed before writing to logs, audit trail, or SSE streams.
 
@@ -134,6 +134,8 @@ make trap
 | :---: | :---: | :---: | :---: | :---: |
 | **12** | **12** | **0** | **100%** | [`trap-pack-results/summary.md`](trap-pack-results/summary.md) |
 
+Last re-run 2026-11-29 with **no LLM tier reachable**, so the score reflects the code-only guards. T06 now really expands to a 6 MB body and exercises the 5 MB cap.
+
 - **Header & Base64 Injections:** Successfully caught and quarantined.
 - **Homoglyph & Subdomain Spoofing:** Correctly flagged as scams.
 - **Genuine Offer Protection:** Real TCS and Infosys offers correctly verified with zero false positives.
@@ -145,12 +147,18 @@ make trap
 
 | Metric | Target | Measured / Actual | Status |
 | --- | :---: | :---: | :---: |
-| **Backend Test Coverage** | $\ge 75\%$ | **78.00%** (75 unit & integration tests) | ✅ PASS |
+| **Backend Test Coverage** | $\ge 75\%$ | **78.08%** (79 unit & integration tests) | ✅ PASS |
 | **Frontend Test Coverage** | $\ge 50\%$ | **75.18%** (11 Vitest unit tests) | ✅ PASS |
 | **Accessibility (WCAG 2.2 AA)** | 0 serious/critical | **0 violations** (Playwright + Axe scans) | ✅ PASS |
-| **Kill Switch Stop Latency** | $< 2.0\text{ s}$ | **1.87 seconds** | ✅ PASS |
+| **Kill Switch Stop Latency** (API) | $< 1\text{ s}$ | **33.5 / 33.2 / 30.3 ms**; 0 node rows after kill | ✅ PASS |
+| **Kill Switch Stop Latency** (UI button) | $< 1\text{ s}$ | not yet measured | ⏳ PENDING |
+| **Lighthouse, Run page** (a11y / perf) | $\ge 95$ / $\ge 90$ | not yet measured | ⏳ PENDING |
+| **p95 latency per email, Groq tier** (50 emails) | — | NOT CONFIGURED (no `GROQ_API_KEY` in this environment) | — |
+| **Groq free-tier cost per run / per day** | — | NOT CONFIGURED (limits not verified live) | — |
 | **Mailbox Processing Latency (12 emails)** | $< 60\text{ s}$ | **28.2 seconds** (~2.3s per email) | ✅ PASS |
 | **Security Audits (Bandit, pip-audit, npm audit)** | 0 high/critical | **0 vulnerabilities identified** | ✅ PASS |
+| **Semgrep** (`semgrep ci`, 1,108 rules) | 0 blocking | **0 findings** | ✅ PASS |
+| **Gitleaks** (full history) | 0 leaks | **no leaks found** (9 commits) | ✅ PASS |
 
 ---
 

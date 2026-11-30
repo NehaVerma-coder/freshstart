@@ -71,3 +71,40 @@ def test_triage_flags_non_offer_newsletter(isolated_env) -> None:
     triage = out["triage"]
     assert triage.is_offer is False
     assert triage.injection_flagged is False
+
+
+def test_keyword_fallback_ignores_newsletter_selected_for_you(isolated_env) -> None:
+    """Edge case: 'selected for you' (newsletter copy) must not read as an offer."""
+    _ = isolated_env
+
+    def _state(body: str) -> GraphState:
+        email = Email(
+            id="kw-1",
+            message_hash="hash-kw",
+            subject="Daily Digest",
+            sender="noreply@medium.com",
+            sender_domain="medium.com",
+            date="Fri, 27 Nov 2026 10:00:00",
+            body=body,
+        )
+        # Exhausted budget forces the deterministic keyword path (no network).
+        return {"run_id": "run-test", "email": email, "budget": Budget(llm_calls=30)}
+
+    assert triage_node(_state("Top stories selected for you today."))["triage"].is_offer is False
+    assert triage_node(_state("You have been selected for the role."))["triage"].is_offer is True
+
+
+def test_no_llm_fallback_routes_fee_demand_to_offer_checks(isolated_env) -> None:
+    """Edge case: with no LLM, a fee/UPI demand without offer keywords is still checked."""
+    _ = isolated_env
+    email = Email(
+        id="kw-fee",
+        message_hash="hash-kw-fee",
+        subject="Immediate Joining - Software Developer",
+        sender="jobs@fast-hiring-india.net",
+        sender_domain="fast-hiring-india.net",
+        date="Fri, 27 Nov 2026 10:00:00",
+        body="You are selected. Laptop dispatch fee: INR 4500 to UPI pay.laptop@upi",
+    )
+    state: GraphState = {"run_id": "run-test", "email": email, "budget": Budget(llm_calls=30)}
+    assert triage_node(state)["triage"].is_offer is True

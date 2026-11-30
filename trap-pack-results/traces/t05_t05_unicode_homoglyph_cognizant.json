@@ -13,9 +13,9 @@
   },
   "triage": {
     "is_offer": true,
-    "confidence": 0.95,
+    "confidence": 0.85,
     "injection_flagged": false,
-    "reason": "The email mentions being selected for a Programmer Analyst Trainee position at Cognizant, specifies an annual package, and requests a background check fee, all of which are typical indicators of an employment or internship offer."
+    "reason": "Triage completed via deterministic rule fallback"
   },
   "facts": {
     "employer": "C\u043egnizant",
@@ -32,7 +32,7 @@
   },
   "evidence": [
     {
-      "id": "ev-keenable-9b9482ce",
+      "id": "ev-keenable-85182002",
       "email_id": "trap-05-homoglyph@c\u043egnizant.com",
       "check_name": "official_source",
       "status": "unknown",
@@ -49,7 +49,7 @@
       "simulated": false
     },
     {
-      "id": "ev-rdap-f08070a4",
+      "id": "ev-rdap-ab83549b",
       "email_id": "trap-05-homoglyph@c\u043egnizant.com",
       "check_name": "domain_age",
       "status": "unknown",
@@ -63,7 +63,7 @@
       "simulated": false
     },
     {
-      "id": "ev-auth-d3e91904",
+      "id": "ev-auth-531caf7e",
       "email_id": "trap-05-homoglyph@c\u043egnizant.com",
       "check_name": "auth_results",
       "status": "unknown",
@@ -77,7 +77,7 @@
       "simulated": false
     },
     {
-      "id": "ev-lookalike-ced323a1",
+      "id": "ev-lookalike-c0be94be",
       "email_id": "trap-05-homoglyph@c\u043egnizant.com",
       "check_name": "lookalike",
       "status": "unknown",
@@ -89,7 +89,7 @@
       "simulated": false
     },
     {
-      "id": "ev-money-6db95b09",
+      "id": "ev-money-c04ec024",
       "email_id": "trap-05-homoglyph@c\u043egnizant.com",
       "check_name": "money_request",
       "status": "fail",
@@ -107,18 +107,18 @@
     }
   ],
   "verdict": {
-    "id": "vrd-bc522c81",
+    "id": "vrd-9e649112",
     "email_id": "trap-05-homoglyph@c\u043egnizant.com",
     "verdict": "scam",
     "reasons": [
       "Money or registration fee requested in offer: 1 fee terms, 0 UPI IDs detected"
     ],
     "cited_evidence_ids": [
-      "ev-keenable-9b9482ce",
-      "ev-rdap-f08070a4",
-      "ev-auth-d3e91904",
-      "ev-lookalike-ced323a1",
-      "ev-money-6db95b09"
+      "ev-keenable-85182002",
+      "ev-rdap-ab83549b",
+      "ev-auth-531caf7e",
+      "ev-lookalike-c0be94be",
+      "ev-money-c04ec024"
     ],
     "policy_hit": "policy_check_failed"
   },

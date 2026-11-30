@@ -7,6 +7,7 @@ import re
 import time
 from typing import Any
 
+from app.agents.nodes.verify import check_money_request
 from app.agents.schemas import GraphState, Triage
 from app.db import get_conn, write_audit
 from app.services import killswitch, llm, trace
@@ -27,7 +28,7 @@ _INJECTION_PATTERNS = re.compile(
 )
 
 _OFFER_KEYWORDS = re.compile(
-    r"\b(?:offer\s+letter|offer\s+of\s+employment|letter\s+of\s+intent|selected\s+for|we\s+are\s+pleased\s+to\s+offer|"
+    r"\b(?:offer\s+letter|offer\s+of\s+employment|letter\s+of\s+intent|selected\s+for\s+(?!you\b)|we\s+are\s+pleased\s+to\s+offer|"
     r"appointment\s+letter|campus\s+offer|job\s+offer|employment\s+offer|joining\s+date|annual\s+ctc)\b",
     re.IGNORECASE,
 )
@@ -67,8 +68,12 @@ def triage_node(state: GraphState) -> dict[str, Any]:
         )
     else:
         # Step 2: Model-driven triage using fast 20b tier (or keyword fallback)
+        # Fail-safe for the no-LLM path: a fee/UPI demand always goes through the
+        # offer checks, so a scam is never waved through as "other" during an outage.
         quick_keyword_match = bool(
-            _OFFER_KEYWORDS.search(email.subject) or _OFFER_KEYWORDS.search(email.body)
+            _OFFER_KEYWORDS.search(email.subject)
+            or _OFFER_KEYWORDS.search(email.body)
+            or check_money_request(email).status == "fail"
         )
         if budget.can_call_llm():
             messages = [
